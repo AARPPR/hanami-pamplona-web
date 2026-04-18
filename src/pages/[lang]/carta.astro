@@ -1,11 +1,87 @@
 ---
-import StubPage from '../../components/StubPage.astro';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CartaFilters from '../../components/CartaFilters';
 import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import { sanityClient, PLATOS_QUERY, CATEGORIAS_QUERY, type SanityPlato, type SanityCategoria } from '../../lib/sanity';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
+
+let platos: SanityPlato[] = [];
+let categorias: SanityCategoria[] = [];
+
+try {
+  [platos, categorias] = await Promise.all([
+    sanityClient.fetch<SanityPlato[]>(PLATOS_QUERY),
+    sanityClient.fetch<SanityCategoria[]>(CATEGORIAS_QUERY),
+  ]);
+} catch {
+  // CMS not reachable at build time, use empty data
+}
+
+const i18n = {
+  filters: lang === 'ja' ? 'フィルター' : lang === 'eu' ? 'Iragazkiak' : lang === 'en' ? 'Filters' : 'Filtros',
+  all: lang === 'ja' ? 'すべて' : lang === 'eu' ? 'Dena' : lang === 'en' ? 'All' : 'Todo',
+  sinGluten: lang === 'ja' ? 'グルテンフリー' : lang === 'eu' ? 'Glutenik gabe' : lang === 'en' ? 'Gluten-free' : 'Sin gluten',
+  vegano: lang === 'ja' ? 'ビーガン' : lang === 'eu' ? 'Beganoa' : lang === 'en' ? 'Vegan' : 'Vegano',
+  crudo: lang === 'ja' ? '生' : lang === 'eu' ? 'Gordina' : lang === 'en' ? 'Raw' : 'Crudo',
+  picante: lang === 'ja' ? '辛い' : lang === 'eu' ? 'Pikantea' : lang === 'en' ? 'Spicy' : 'Picante',
+  noResults: lang === 'ja' ? '該当する料理がありません' : lang === 'eu' ? 'Ez da plateri aurkitu' : lang === 'en' ? 'No dishes match your filters' : 'Ningún plato coincide con los filtros',
+};
 ---
-<StubPage lang={lang} titleKey="nav.menu" heading={t('nav.menu')} />
+
+<Base
+  lang={lang}
+  title={`${t('nav.menu')} · Hanami Pamplona`}
+  description={lang === 'en' ? 'Discover our full menu with 190 Japanese dishes — sushi, sashimi, hot dishes and desserts.' : 'Descubre nuestra carta con 190 platos japoneses — sushi, sashimi, cocina caliente y postres.'}
+  canonicalUrl={`https://hanamirestaurante.com/${lang}/carta`}
+>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content" class="bg-washi pt-32 pb-24">
+    <!-- Page header -->
+    <div class="max-w-7xl mx-auto px-6 mb-16">
+      <div class="text-center mb-16">
+        <p class="font-display-la text-fog text-sm uppercase tracking-[0.3em] mb-3">
+          {lang === 'en' ? 'Our menu' : lang === 'eu' ? 'Gure karta' : lang === 'ja' ? 'メニュー' : 'Nuestra carta'}
+        </p>
+        <h1 class="font-display-ja text-7xl md:text-8xl text-sumi mb-6">献立</h1>
+        <p class="font-display-la text-fog text-lg max-w-xl mx-auto">
+          {lang === 'en'
+            ? 'Seasonal Japanese cuisine. Every dish is crafted with care from the finest ingredients.'
+            : lang === 'eu'
+            ? 'Denboraldiko japoniar sukaldaritza. Plater bakoitza osagai onenez egina.'
+            : lang === 'ja'
+            ? '旬の日本料理。すべての料理は最高の食材で丁寧に作られています。'
+            : 'Cocina japonesa de temporada. Cada plato está elaborado con mimo a partir de los mejores ingredientes.'}
+        </p>
+      </div>
+
+      {platos.length === 0 ? (
+        <!-- Fallback: static placeholder when Sanity is empty -->
+        <div class="text-center py-24">
+          <p class="font-display-ja text-6xl text-fog/20 mb-6">食</p>
+          <p class="text-fog">
+            {lang === 'en' ? 'Menu coming soon — check back shortly.' : 'Carta en preparación — vuelve pronto.'}
+          </p>
+        </div>
+      ) : (
+        <CartaFilters
+          client:load
+          platos={platos}
+          categorias={categorias}
+          lang={lang}
+          i18n={i18n}
+        />
+      )}
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
