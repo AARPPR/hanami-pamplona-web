@@ -1,0 +1,104 @@
+---
+import { useTranslations, type Lang } from '../i18n/index';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="bg-sumi text-washi" role="contentinfo">
+  <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+    <!-- Brand / NAP -->
+    <div>
+      <p class="font-display-ja text-4xl mb-4" aria-label="Hanami Pamplona">花見</p>
+      <address class="not-italic text-fog text-sm leading-relaxed space-y-1">
+        <p>{t('footer.address')}</p>
+        <p>
+          <a href="tel:+34948000547" class="hover:text-gold transition-colors" aria-label="Llamar al restaurante">
+            {t('footer.phone')}
+          </a>
+        </p>
+      </address>
+    </div>
+
+    <!-- Schedule -->
+    <div>
+      <h3 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{t('footer.schedule')}</h3>
+      <ul class="text-fog text-sm space-y-1">
+        <li>{t('footer.schedule.lunch')}</li>
+        <li>{t('footer.schedule.dinner')}</li>
+        <li>{t('footer.schedule.closed')}</li>
+      </ul>
+    </div>
+
+    <!-- Map static placeholder -->
+    <div>
+      <h3 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">Localización</h3>
+      <a
+        href="https://maps.google.com/?q=C.+de+Olite+5,+31002+Pamplona"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block w-full aspect-video bg-fog/20 hover:bg-fog/30 transition-colors relative overflow-hidden"
+        aria-label="Ver en Google Maps"
+      >
+        <div class="absolute inset-0 flex items-center justify-center text-fog text-sm">
+          Ver en Maps →
+        </div>
+      </a>
+    </div>
+
+    <!-- Newsletter + Social -->
+    <div>
+      <h3 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{t('footer.newsletter')}</h3>
+      <form class="flex flex-col gap-2" onsubmit="return false;" aria-label="Formulario newsletter">
+        <label for="newsletter-email" class="sr-only">{t('footer.newsletter.placeholder')}</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          placeholder={t('footer.newsletter.placeholder')}
+          class="bg-transparent border border-fog/40 px-4 py-2 text-sm text-washi placeholder:text-fog focus:outline-none focus:border-gold"
+          autocomplete="email"
+        />
+        <button
+          type="submit"
+          class="bg-urushi text-washi text-sm uppercase tracking-widest px-4 py-2 hover:bg-gold transition-colors"
+        >
+          {t('footer.newsletter.cta')}
+        </button>
+      </form>
+
+      <!-- Social links -->
+      <div class="flex gap-4 mt-6" aria-label="Redes sociales">
+        <a href="https://instagram.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Instagram de Hanami">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="https://facebook.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Facebook de Hanami">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal bar -->
+  <div class="border-t border-fog/20 px-6 py-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-fog">
+      <p>© {new Date().getFullYear()} Hanami Pamplona. Todos los derechos reservados.</p>
+      <nav aria-label="Legal">
+        <ul class="flex gap-4">
+          <li><a href={`/${lang}/legal/privacidad`} class="hover:text-gold transition-colors">{t('footer.legal.privacy')}</a></li>
+          <li><a href={`/${lang}/legal/cookies`} class="hover:text-gold transition-colors">{t('footer.legal.cookies')}</a></li>
+          <li><a href={`/${lang}/legal/aviso-legal`} class="hover:text-gold transition-colors">{t('footer.legal.notice')}</a></li>
+          <li><a href={`/${lang}/legal/accesibilidad`} class="hover:text-gold transition-colors">{t('footer.legal.accessibility')}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

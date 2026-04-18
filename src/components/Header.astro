@@ -1,0 +1,138 @@
+---
+import { useTranslations, LOCALES, type Lang } from '../i18n/index';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = useTranslations(lang);
+
+const navLinks = [
+  { key: 'nav.menu' as const, href: `/${lang}/carta` },
+  { key: 'nav.experience' as const, href: `/${lang}/experiencia` },
+  { key: 'nav.chef' as const, href: `/${lang}/chef` },
+  { key: 'nav.events' as const, href: `/${lang}/eventos` },
+  { key: 'nav.blog' as const, href: `/${lang}/diario` },
+  { key: 'nav.contact' as const, href: `/${lang}/contacto` },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 mix-blend-difference" role="banner">
+  <!-- Logo -->
+  <a href={`/${lang}`} class="font-display-ja text-2xl text-washi leading-none" aria-label="Hanami Pamplona – Inicio">
+    花見
+  </a>
+
+  <!-- Desktop nav -->
+  <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6">
+    {navLinks.map(({ key, href }) => (
+      <a
+        href={href}
+        class="text-washi text-sm font-medium tracking-wide uppercase hover:text-gold transition-colors"
+        aria-current={currentPath.startsWith(href) ? 'page' : undefined}
+      >
+        {t(key)}
+      </a>
+    ))}
+  </nav>
+
+  <div class="flex items-center gap-4">
+    <!-- Lang switcher -->
+    <div class="hidden md:flex items-center gap-2" role="navigation" aria-label="Selector de idioma">
+      {LOCALES.map((l) => (
+        <a
+          href={currentPath.replace(`/${lang}/`, `/${l}/`)}
+          class={`text-xs uppercase tracking-widest ${l === lang ? 'text-gold font-semibold' : 'text-washi hover:text-gold'} transition-colors`}
+          hreflang={l}
+          aria-label={t(`lang.${l}` as any)}
+          aria-current={l === lang ? 'true' : undefined}
+        >
+          {l}
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA Reservar -->
+    <a
+      href={`/${lang}/reservar`}
+      class="bg-urushi text-washi text-sm font-semibold px-5 py-2.5 tracking-wide uppercase hover:bg-gold transition-colors"
+      aria-label={t('nav.reserve')}
+    >
+      {t('nav.reserve')}
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button
+      id="menu-toggle"
+      class="lg:hidden text-washi"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 bg-sumi hidden flex-col items-center justify-center gap-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú móvil"
+>
+  <button id="menu-close" class="absolute top-4 right-6 text-washi" aria-label="Cerrar menú">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  </button>
+
+  {navLinks.map(({ key, href }) => (
+    <a href={href} class="text-washi font-display-la text-3xl hover:text-gold transition-colors">
+      {t(key)}
+    </a>
+  ))}
+
+  <div class="flex gap-4 mt-4">
+    {LOCALES.map((l) => (
+      <a
+        href={currentPath.replace(`/${lang}/`, `/${l}/`)}
+        class={`text-sm uppercase tracking-widest ${l === lang ? 'text-gold' : 'text-fog'}`}
+        hreflang={l}
+      >
+        {l}
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const close = document.getElementById('menu-close');
+  const menu = document.getElementById('mobile-menu');
+
+  function openMenu() {
+    menu?.classList.remove('hidden');
+    menu?.classList.add('flex');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    menu?.classList.add('hidden');
+    menu?.classList.remove('flex');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggle?.addEventListener('click', openMenu);
+  close?.addEventListener('click', closeMenu);
+  menu?.addEventListener('click', (e) => { if (e.target === menu) closeMenu(); });
+</script>

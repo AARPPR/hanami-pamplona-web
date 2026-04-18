@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { hreflangMap, LOCALES, type Lang } from '../i18n/index';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+}
+
+const { lang, title, description, ogImage, canonicalUrl } = Astro.props;
+const siteUrl = 'https://hanamirestaurante.com';
+const currentPath = Astro.url.pathname;
+const ogImg = ogImage ?? `${siteUrl}/og-default.jpg`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: 'Hanami Pamplona',
+  image: `${siteUrl}/og-default.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'C. de Olite 5',
+    addressLocality: 'Pamplona',
+    postalCode: '31002',
+    addressCountry: 'ES',
+  },
+  telephone: '+34948000547',
+  url: siteUrl,
+  servesCuisine: 'Japanese',
+  priceRange: '€€',
+  acceptsReservations: true,
+  menu: `${siteUrl}/es/carta`,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '13:30', closes: '15:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '20:30', closes: '23:00' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    {LOCALES.map((l) => (
+      <link
+        rel="alternate"
+        hreflang={hreflangMap[l]}
+        href={`${siteUrl}${currentPath.replace(`/${lang}/`, `/${l}/`)}`}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${currentPath.replace(`/${lang}/`, '/es/')}`} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImg} />
+    <meta property="og:url" content={canonicalUrl ?? `${siteUrl}${currentPath}`} />
+    <meta property="og:locale" content={hreflangMap[lang]} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImg} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-washi text-sumi antialiased">
+    <slot />
+    <!-- Lenis smooth scroll (respects prefers-reduced-motion) -->
+    <script>
+      import Lenis from 'lenis';
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        const lenis = new Lenis({ duration: 1.2, easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+    </script>
+  </body>
+</html>

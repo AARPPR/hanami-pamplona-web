@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-washi: #FFF6EB;
+  --color-sumi: #1A1614;
+  --color-urushi: #6A230D;
+  --color-sakura: #F7D7D2;
+  --color-gold: #B8894A;
+  --color-matcha: #3F7652;
+  --color-fog: #5F5852;
+
+  --font-display-ja: "Shippori Mincho", "Noto Serif JP", serif;
+  --font-display-la: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --spacing-section: 6rem;
+  --radius-card: 0.25rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-washi);
+    color: var(--color-sumi);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-urushi);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
