@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { SanityPlato, SanityCategoria, Lang } from '../lib/sanity';
 import { localized } from '../lib/sanity';
-import { getDishImage } from '../lib/categoryImages';
+import { getDishImage, FALLBACK_IMAGE } from '../lib/categoryImages';
 import PlatoModal from './PlatoModal';
 
 interface Props {
@@ -247,6 +247,7 @@ function PlatoCard({
           width="480"
           height="360"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }}
         />
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-sumi/0 group-hover:bg-sumi/20 transition-colors duration-300 flex items-center justify-center">

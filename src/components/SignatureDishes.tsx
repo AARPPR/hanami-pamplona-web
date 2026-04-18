@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { getDishImage, FALLBACK_IMAGE } from '../lib/categoryImages';
 
 interface Dish {
   title: string;
   description: string;
   tag: string;
   image?: string;
+  categorySlug?: string;
 }
 
 interface Props {
@@ -76,20 +78,15 @@ export default function SignatureDishes({ dishes, sectionTitle, sectionSubtitle 
             transition={{ duration: 0.5, delay: i * 0.08 }}
           >
             <div className="aspect-[4/3] bg-sakura/40 overflow-hidden">
-              {dish.image ? (
-                <img
-                  src={dish.image}
-                  alt={dish.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  width="384"
-                  height="288"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-fog/30 font-display-ja text-5xl" aria-hidden="true">
-                  食
-                </div>
-              )}
+              <img
+                src={dish.image || getDishImage(dish.categorySlug, i)}
+                alt={dish.title}
+                className="w-full h-full object-cover"
+                loading="lazy"
+                width="384"
+                height="288"
+                onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }}
+              />
             </div>
             <div className="p-6">
               <span className="text-xs uppercase tracking-widest text-urushi mb-2 block">{dish.tag}</span>

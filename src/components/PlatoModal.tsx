@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { SanityPlato, Lang } from '../lib/sanity';
 import { localized } from '../lib/sanity';
-import { getDishImage } from '../lib/categoryImages';
+import { getDishImage, FALLBACK_IMAGE } from '../lib/categoryImages';
 
 interface Props {
   plato: SanityPlato | null;
@@ -117,6 +117,7 @@ export default function PlatoModal({ plato, dishIndex, lang, onClose }: Props) {
                   initial={{ scale: 1.08, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }}
                 />
 
                 {/* Overlay gradient */}

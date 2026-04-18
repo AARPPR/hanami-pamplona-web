@@ -14,12 +14,12 @@ const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
 
 const signatureDishes = [
-  { title: 'Maguro Tataki', description: 'Atún rojo sellado con salsa ponzu y jengibre fresco', tag: 'Crudo', image: '' },
-  { title: 'Wagyu Nigiri', description: 'Wagyu A5 atemperado sobre arroz de grano corto japonés', tag: 'Nigirizushi', image: '' },
-  { title: 'Uni Chawanmushi', description: 'Flan de huevo dashi con erizo de mar y trufa de temporada', tag: 'Cocina caliente', image: '' },
-  { title: 'Hamachi Carpaccio', description: 'Pez limón con aceite de sésamo tostado y flor de sal', tag: 'Crudo', image: '' },
-  { title: 'Miso Black Cod', description: 'Bacalao negro marinado 72h en miso blanco, acompañado de daikon', tag: 'Cocina caliente', image: '' },
-  { title: 'Omakase Sashimi', description: 'Selección del chef según mercado: 9 piezas de temporada', tag: 'Sashimi', image: '' },
+  { title: 'Maguro Tataki', description: 'Atún rojo del Atlántico sellado en plancha de hierro con ponzu cítrico y jengibre fresco rallado. Crudo en el interior. La llama sella, el frío preserva.', tag: 'Crudo', categorySlug: 'sashimi' },
+  { title: 'Wagyu Nigiri', description: 'Wagyu A5 japonés, atemperado a mano sobre arroz de grano corto avinagrado con kombu. Una pieza. Una temperatura. Un instante.', tag: 'Nigirizushi', categorySlug: 'nigiri' },
+  { title: 'Uni Chawanmushi', description: 'Flan de huevo dashi al vapor con erizo de mar Hokkaido y trufa negra de temporada. Textura de seda. Sabor de océano profundo.', tag: 'Caliente', categorySlug: 'caliente' },
+  { title: 'Hamachi Carpaccio', description: 'Pez limón salvaje laminado al milímetro, aceite de sésamo tostado, flor de sal y yuzu. Lo crudo como cumbre de la precisión.', tag: 'Sashimi', categorySlug: 'sashimi' },
+  { title: 'Miso Black Cod', description: 'Bacalao negro de Alaska, marinado 48 horas en shiro miso, sake y mirin. Glaseado a la brasa de binchotan. La grasa cede. El miso carameliza.', tag: 'Caliente', categorySlug: 'caliente' },
+  { title: 'Omakase Sashimi', description: 'Nueve piezas de pescado de temporada seleccionadas por el chef según el mercado del día. Sin carta. Sin límites. Solo confianza.', tag: 'Omakase', categorySlug: 'omakase' },
 ];
 
 const recentPosts = [
@@ -52,6 +52,7 @@ const recentPosts = [
         autoplay
         loop
         aria-hidden="true"
+        poster="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&q=90&w=1920&h=1080"
       >
         <source src="/videos/hero.mp4" type="video/mp4" />
       </video>
