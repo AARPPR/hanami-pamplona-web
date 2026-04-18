@@ -1,11 +1,202 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LOCALES, type Lang } from '../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const copy = {
+  es: {
+    title: 'Chef y equipo · Hanami Pamplona',
+    desc: 'Conoce al equipo detrás de Hanami Pamplona. Formación en Tokio y Osaka, raíces en Navarra.',
+    heroLabel: 'El equipo', heroTitle: '匠 Takumi', heroSub: 'La maestría como práctica diaria',
+    chefTitle: 'Chef ejecutivo', chefName: 'Hiroshi Nakamura', chefQuote: '"El sushi perfecto no existe. Existe el sushi de hoy, con el producto de hoy y las manos de hoy."',
+    chefBio: 'Nacido en Kioto, Hiroshi lleva 20 años perfeccionando su técnica entre Japón y España. Se formó durante ocho años bajo la tutela del maestro Jiro Ono en Tokio antes de abrir su propio obrador en San Sebastián. En 2022 eligió Pamplona para su proyecto más personal: un restaurante donde la alta cocina japonesa dialoga con el producto navarro.',
+    chefBio2: 'Su filosofía es austera y directa: el ingrediente manda, la técnica sirve, el ego sobra. Cada mañana visita el mercado de Pamplona y las pescaderías del Cantábrico antes de diseñar el menú del día.',
+    team: 'El equipo',
+    teamDesc: 'Un grupo de profesionales formados en Japón, España y Francia que comparten una obsesión: que cada visita a Hanami sea irrepetible.',
+    members: [
+      { name: 'Yuki Tanaka', role: 'Jefa de sala', bio: 'Formada en hostelería en Kioto, lleva el ritual del servicio con la precisión de quien entiende que la hospitalidad japonesa es una forma de amor.' },
+      { name: 'Mikel Etxeberria', role: 'Sumiller', bio: 'Navarro de Olite, Mikel traduce la bodega entre el sake más delicado y los vinos de Navarra que mejor acompañan la cocina japonesa.' },
+      { name: 'Ana Ruiz', role: 'Chef de partida · Pastelería', bio: 'Pastelera de formación clásica francesa, reinterpreta los postres japoneses con técnica europea y producto local de temporada.' },
+      { name: 'Tomás Iriarte', role: 'Jefe de cocina caliente', bio: 'Doce años en cocinas vascas y dos en Osaka. Aporta el fuego y la precisión de quien sabe que el ramen y el caldo dashi requieren el mismo respeto que un marmitako.' },
+    ],
+    kitchen: 'La cocina',
+    kitchenDesc: 'Diseñada con los mismos principios que una cocina japonesa tradicional: orden, limpieza, silencio y respeto por el producto. Equipada con parrilla de carbón binchotan, cámara de maduración y barra de sushi con 8 asientos frente al chef.',
+    values: [
+      { icon: '🔪', title: 'Técnica', desc: 'Miles de cortes antes de que el cuchillo sea invisible.' },
+      { icon: '🌊', title: 'Producto', desc: 'Del mercado a la barra en menos de 24 horas.' },
+      { icon: '🤫', title: 'Silencio', desc: 'La cocina habla. El ego, no.' },
+      { icon: '📅', title: 'Temporada', desc: 'La carta cambia. El producto manda.' },
+    ],
+  },
+  en: {
+    title: 'Chef & team · Hanami Pamplona',
+    desc: 'Meet the team behind Hanami Pamplona. Trained in Tokyo and Osaka, rooted in Navarra.',
+    heroLabel: 'The team', heroTitle: '匠 Takumi', heroSub: 'Mastery as a daily practice',
+    chefTitle: 'Executive chef', chefName: 'Hiroshi Nakamura', chefQuote: '"The perfect sushi does not exist. There is today\'s sushi, with today\'s product and today\'s hands."',
+    chefBio: 'Born in Kyoto, Hiroshi has spent 20 years refining his technique between Japan and Spain. He trained for eight years under master Jiro Ono in Tokyo before opening his own workshop in San Sebastián. In 2022 he chose Pamplona for his most personal project: a restaurant where Japanese haute cuisine converses with Navarran produce.',
+    chefBio2: 'His philosophy is austere and direct: the ingredient commands, technique serves, ego is superfluous. Each morning he visits Pamplona\'s market and Cantabrian fishmongers before designing the day\'s menu.',
+    team: 'The team',
+    teamDesc: 'A group of professionals trained in Japan, Spain and France sharing one obsession: making every visit to Hanami unrepeatable.',
+    members: [
+      { name: 'Yuki Tanaka', role: 'Head of front of house', bio: 'Trained in hospitality in Kyoto, she runs the service ritual with the precision of someone who understands that Japanese hospitality is a form of love.' },
+      { name: 'Mikel Etxeberria', role: 'Sommelier', bio: 'From Olite in Navarra, Mikel translates the cellar between the most delicate sake and the Navarran wines that best accompany Japanese cuisine.' },
+      { name: 'Ana Ruiz', role: 'Pastry chef', bio: 'Classically French-trained pastry chef, she reinterprets Japanese desserts with European technique and local seasonal produce.' },
+      { name: 'Tomás Iriarte', role: 'Hot kitchen chef', bio: 'Twelve years in Basque kitchens and two in Osaka. He brings the fire and precision of someone who knows ramen and dashi broth demand the same respect as a marmitako.' },
+    ],
+    kitchen: 'The kitchen',
+    kitchenDesc: 'Designed on the same principles as a traditional Japanese kitchen: order, cleanliness, silence and respect for the product. Equipped with binchotan charcoal grill, ageing chamber and an 8-seat sushi bar facing the chef.',
+    values: [
+      { icon: '🔪', title: 'Technique', desc: 'Thousands of cuts before the knife becomes invisible.' },
+      { icon: '🌊', title: 'Product', desc: 'From market to bar in under 24 hours.' },
+      { icon: '🤫', title: 'Silence', desc: 'The kitchen speaks. The ego does not.' },
+      { icon: '📅', title: 'Season', desc: 'The menu changes. The product commands.' },
+    ],
+  },
+  eu: {
+    title: 'Sukaldaria eta taldea · Hanami Pamplona',
+    desc: 'Ezagutu Hanamiaren atzean dagoen taldea. Tokio eta Osakan formatutakoak, Nafarroan sustraituak.',
+    heroLabel: 'Taldea', heroTitle: '匠 Takumi', heroSub: 'Trebetasuna eguneroko praktika gisa',
+    chefTitle: 'Sukaldari exekutiboa', chefName: 'Hiroshi Nakamura', chefQuote: '"Sushi perfektua ez da existitzen. Gaurko sushia existitzen da, gaurko produktuarekin eta gaurko eskuekin."',
+    chefBio: 'Kioto-n jaioa, Hiroshik 20 urte daramatza bere teknika hobetzen Japonia eta Espainia artean. Zortzi urtez Jiro Ono maisuaren tutoretzapean formatu zen Tokion bere tailerra ireki aurretik.',
+    chefBio2: 'Bere filosofia soila eta zuzena da: osagaiak agindu, teknikak zerbitzatu, egoak ez du tokirik. Goiz bakoitzean Iruñeko merkatua eta Kantauriko arrantzalekuak bisitatzen ditu.',
+    team: 'Taldea',
+    teamDesc: 'Japonian, Espainian eta Frantzian formatutako profesionalen taldea, obsesio bat partekatzen dutenak: bisita bakoitza errepikaezia izatea.',
+    members: [
+      { name: 'Yuki Tanaka', role: 'Aretoko burua', bio: 'Kioto-n ostalaritzan formatua, zerbitzuaren errituala japoniar abegi-giroak maite-modu bat dela ulertzen duen zehaztasunez zuzentzen du.' },
+      { name: 'Mikel Etxeberria', role: 'Sommelier-a', bio: 'Olit-eko nafarrak, upategia itzultzen du sake delikatuenetik japoniar sukaldaritzarekin ongi etortzen diren Nafarroako arnoetara.' },
+      { name: 'Ana Ruiz', role: 'Gozogintza-sukaldaria', bio: 'Frantses formazioari esker, japoniar postreak teknika europarrarekin eta bertako produktuekin interpretatzen ditu.' },
+      { name: 'Tomás Iriarte', role: 'Sukalde beroko burua', bio: 'Hamabi urte Euskal Herriko sukaldetan eta bi Osakako. Ramena eta dashi saldoa marmitako baten bezain errespetuz eskatzen duela dakienaren sua eta zehaztasuna ekartzen ditu.' },
+    ],
+    kitchen: 'Sukaldea',
+    kitchenDesc: 'Japoniar sukalde tradizional baten printzipio berberak erabiliz diseinatua: ordena, garbitasuna, isiltasuna eta produktuarekiko errespetua.',
+    values: [
+      { icon: '🔪', title: 'Teknika', desc: 'Milaka mozketak aiztoa ikusezin bihurtu aurretik.' },
+      { icon: '🌊', title: 'Produktua', desc: 'Merkatutik barrara 24 ordu baino gutxiagotan.' },
+      { icon: '🤫', title: 'Isiltasuna', desc: 'Sukaldeak hitz egiten du. Egoak ez.' },
+      { icon: '📅', title: 'Urtaroa', desc: 'Karta aldatzen da. Produktuak agintzen du.' },
+    ],
+  },
+  ja: {
+    title: 'シェフとチーム · 花見パンプローナ',
+    desc: '花見パンプローナのチームをご紹介します。東京・大阪で修行し、ナバラに根付いたシェフたち。',
+    heroLabel: 'チーム', heroTitle: '匠 Takumi', heroSub: '熟練を日々の実践として',
+    chefTitle: 'エグゼクティブシェフ', chefName: '中村 浩', chefQuote: '「完璧な寿司は存在しない。今日の寿司があるだけだ——今日の食材、今日の手で。」',
+    chefBio: '京都生まれの浩は、日本とスペインを行き来しながら20年間技術を磨いてきました。東京で仁王一郎師のもとで8年間修行した後、サン・セバスティアンに工房を開きました。2022年、最も個人的なプロジェクトのためにパンプローナを選びました。',
+    chefBio2: '彼の哲学はシンプルです。食材が命じ、技術が仕える、エゴは不要。毎朝パンプローナの市場とカンタブリアの魚屋を訪ね、その日のメニューを考えます。',
+    team: 'チーム',
+    teamDesc: '日本、スペイン、フランスで研鑽を積んだプロたちが、ひとつの情熱を共有しています——花見への訪問をかけがえのないものにすること。',
+    members: [
+      { name: '田中 由紀', role: 'ホールマネージャー', bio: '京都でホスピタリティを学び、日本のおもてなしが愛の形であることを理解した精密さでサービスを取り仕切ります。' },
+      { name: 'Mikel Etxeberria', role: 'ソムリエ', bio: 'ナバラのオリテ出身のミケルは、最も繊細な日本酒から日本料理に合うナバラのワインまで、ワインセラーを翻訳します。' },
+      { name: 'Ana Ruiz', role: 'パティシエ', bio: 'フランス古典菓子の訓練を受け、欧州の技術と地元の旬の食材で日本のデザートを再解釈します。' },
+      { name: 'Tomás Iriarte', role: 'ホットキッチンシェフ', bio: 'バスクの厨房で12年、大阪で2年。ラーメンとだし汁がマルミタコと同じ敬意を要することを知る者の火と精密さを持ち込みます。' },
+    ],
+    kitchen: '厨房',
+    kitchenDesc: '伝統的な日本の厨房と同じ原則で設計されています。秩序、清潔、静寂、そして食材への敬意。備長炭グリル、熟成室、シェフ対面8席の寿司バーを備えています。',
+    values: [
+      { icon: '🔪', title: '技術', desc: '包丁が見えなくなるまでの無数の切り込み。' },
+      { icon: '🌊', title: '食材', desc: '市場からバーまで24時間以内。' },
+      { icon: '🤫', title: '静寂', desc: '厨房が語る。エゴは語らない。' },
+      { icon: '📅', title: '季節', desc: 'メニューは変わる。食材が命じる。' },
+    ],
+  },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/chef`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="relative bg-sumi min-h-[55vh] flex items-end pb-20 px-6 overflow-hidden pt-32">
+      <div class="absolute inset-0 opacity-[0.04] flex items-center justify-center pointer-events-none select-none" aria-hidden="true">
+        <span class="font-display-ja text-[24rem] leading-none">匠</span>
+      </div>
+      <div class="relative max-w-5xl mx-auto">
+        <p class="text-gold text-xs uppercase tracking-[0.3em] mb-4">{copy.heroLabel}</p>
+        <h1 class="font-display-ja text-7xl md:text-8xl text-washi mb-4">{copy.heroTitle}</h1>
+        <p class="font-display-la italic text-washi/60 text-xl">{copy.heroSub}</p>
+      </div>
+    </section>
+
+    <!-- Chef principal -->
+    <section class="bg-washi py-24 px-6" aria-labelledby="chef-heading">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <!-- Photo placeholder -->
+        <div class="aspect-[3/4] bg-fog/10 flex items-center justify-center">
+          <span class="font-display-ja text-8xl text-fog/20" aria-hidden="true">人</span>
+        </div>
+        <!-- Bio -->
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-urushi mb-3">{copy.chefTitle}</p>
+          <h2 id="chef-heading" class="font-display-la text-4xl md:text-5xl text-sumi mb-6">{copy.chefName}</h2>
+          <blockquote class="border-l-2 border-gold pl-5 font-display-la italic text-lg text-fog mb-8">
+            {copy.chefQuote}
+          </blockquote>
+          <p class="text-fog text-sm leading-relaxed mb-4">{copy.chefBio}</p>
+          <p class="text-fog text-sm leading-relaxed">{copy.chefBio2}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="bg-sumi py-20 px-6">
+      <ul class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-fog/20" role="list">
+        {copy.values.map((v) => (
+          <li class="bg-sumi p-8 text-center">
+            <span class="text-3xl block mb-4" aria-hidden="true">{v.icon}</span>
+            <h3 class="font-display-la text-gold text-lg mb-2">{v.title}</h3>
+            <p class="text-fog text-sm leading-relaxed">{v.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Team -->
+    <section class="bg-washi py-24 px-6" aria-labelledby="team-heading">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 id="team-heading" class="font-display-la text-4xl md:text-5xl text-sumi mb-4">{copy.team}</h2>
+          <p class="text-fog max-w-xl mx-auto text-sm leading-relaxed">{copy.teamDesc}</p>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
+          {copy.members.map((m) => (
+            <li>
+              <div class="aspect-square bg-sakura/20 mb-4 flex items-center justify-center">
+                <span class="font-display-ja text-5xl text-fog/20" aria-hidden="true">人</span>
+              </div>
+              <h3 class="font-display-la text-lg text-sumi mb-1">{m.name}</h3>
+              <p class="text-xs uppercase tracking-widest text-urushi mb-3">{m.role}</p>
+              <p class="text-fog text-sm leading-relaxed">{m.bio}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kitchen -->
+    <section class="bg-fog/5 border-t border-fog/10 py-20 px-6" aria-labelledby="kitchen-heading">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 id="kitchen-heading" class="font-display-la text-4xl text-sumi mb-6">{copy.kitchen}</h2>
+          <p class="text-fog text-sm leading-relaxed">{copy.kitchenDesc}</p>
+          <a href={`/${lang}/reservar`} class="inline-block mt-8 bg-urushi text-washi text-sm uppercase tracking-widest px-8 py-3 hover:bg-gold transition-colors">
+            {lang === 'en' ? 'Reserve your seat' : lang === 'eu' ? 'Erreserbatu zure tokia' : lang === 'ja' ? '席を予約する' : 'Reservar tu asiento'}
+          </a>
+        </div>
+        <div class="aspect-video bg-sumi/5 flex items-center justify-center">
+          <span class="font-display-ja text-8xl text-fog/10" aria-hidden="true">厨</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>

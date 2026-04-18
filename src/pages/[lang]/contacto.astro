@@ -1,11 +1,208 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LOCALES, type Lang } from '../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const copy = {
+  es: {
+    title: 'Contacto · Hanami Pamplona',
+    desc: 'Dirección, teléfono, horarios y preguntas frecuentes de Hanami Pamplona.',
+    heading: 'Contacto', phone: 'Teléfono', address: 'Dirección', hours: 'Horarios',
+    faqTitle: 'Preguntas frecuentes',
+    schedule: [
+      { day: 'Martes – Domingo', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
+      { day: 'Lunes', closed: true },
+    ],
+    faq: [
+      { q: '¿Es necesario reservar?', a: 'Recomendamos reservar con al menos 48 horas de antelación, especialmente para fines de semana y el menú omakase. Puedes reservar online o llamando al 948 00 05 47.' },
+      { q: '¿Tienen menú para celíacos?', a: 'Sí. Contamos con adaptaciones sin gluten para la mayoría de nuestros platos. Indícalo al reservar y nuestro equipo lo tendrá en cuenta desde la cocina.' },
+      { q: '¿Puedo ir con niños?', a: 'Hanami es un espacio de alta cocina pensado para una experiencia adulta. Los niños son bienvenidos fuera del horario de cenas (antes de las 21:00).' },
+      { q: '¿Admiten perros?', a: 'No admitimos mascotas en el interior. Contamos con terraza exterior donde son bienvenidos con correa.' },
+      { q: '¿El menú omakase cambia cada día?', a: 'Sí. El omakase se diseña cada mañana en función del mercado. No hay carta fija: el chef propone y el comensal acepta.' },
+      { q: '¿Tienen parking?', a: 'No disponemos de parking propio. El más cercano es el parking de la Ciudadela, a 5 minutos a pie.' },
+      { q: '¿Hacen catering fuera del local?', a: 'Sí, para eventos privados de más de 20 personas. Consulta condiciones en eventos@hanamirestaurante.com.' },
+      { q: '¿Tienen carta de sake?', a: 'Contamos con una selección de más de 30 sakes de distintas regiones de Japón, maridados por nuestro sumiller.' },
+    ],
+  },
+  en: {
+    title: 'Contact · Hanami Pamplona',
+    desc: 'Address, phone, hours and FAQ for Hanami Pamplona.',
+    heading: 'Contact', phone: 'Phone', address: 'Address', hours: 'Hours',
+    faqTitle: 'Frequently asked questions',
+    schedule: [
+      { day: 'Tuesday – Sunday', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
+      { day: 'Monday', closed: true },
+    ],
+    faq: [
+      { q: 'Is a reservation required?', a: 'We recommend booking at least 48 hours in advance, especially for weekends and the omakase menu. Book online or call 948 00 05 47.' },
+      { q: 'Do you have a gluten-free menu?', a: 'Yes. We offer gluten-free adaptations for most dishes. Please mention it when booking.' },
+      { q: 'Can I bring children?', a: 'Hanami is a fine dining space designed for an adult experience. Children are welcome outside dinner hours (before 21:00).' },
+      { q: 'Are pets allowed?', a: 'No pets inside. Our outdoor terrace welcomes them on a lead.' },
+      { q: 'Does the omakase menu change daily?', a: 'Yes. The omakase is designed each morning based on the market. There is no fixed menu: the chef proposes, the guest accepts.' },
+      { q: 'Is there parking nearby?', a: 'We have no private parking. The nearest is Parking Ciudadela, a 5-minute walk.' },
+      { q: 'Do you offer off-site catering?', a: 'Yes, for private events of 20+ people. Enquire at eventos@hanamirestaurante.com.' },
+      { q: 'Do you have a sake list?', a: 'We have a selection of 30+ sakes from different regions of Japan, paired by our sommelier.' },
+    ],
+  },
+  eu: {
+    title: 'Kontaktua · Hanami Pamplona',
+    desc: 'Hanamiaren helbidea, telefonoa, ordutegiak eta ohiko galderak.',
+    heading: 'Kontaktua', phone: 'Telefonoa', address: 'Helbidea', hours: 'Ordutegiak',
+    faqTitle: 'Ohiko galderak',
+    schedule: [
+      { day: 'Asteartea – Igandea', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
+      { day: 'Astelehena', closed: true },
+    ],
+    faq: [
+      { q: 'Erreserbatu behar da?', a: 'Gutxienez 48 ordu lehenago erreserbatzea gomendatzen dugu, batez ere asteburuetan eta omakase menurako.' },
+      { q: 'Glutenik gabeko menua daukate?', a: 'Bai. Plater gehienetarako egokitzapen glutenik gabeak ditugu. Erreserbatzean adierazi.' },
+      { q: 'Umeekin joan daiteke?', a: 'Hanami helduenrako esperientzia gisa diseinatutako espazioa da. Umeak ongi etorriak dira afari ordutegiaren aurretik (21:00 baino lehen).' },
+      { q: 'Animaliak onartzen al dituzte?', a: 'Ez barneko espazioan. Terraza kanpokoan ongi etorriak dira lazo batekin.' },
+      { q: 'Omakase menua egunero aldatzen da?', a: 'Bai. Omakasea goizean diseinatzen da merkatuaren arabera. Ez dago menu finkorik.' },
+      { q: 'Aparkalekurik dago?', a: 'Ez daukagu aparkalekurik. Hurbilena Ciudadelako aparkalekua da, oinez 5 minutura.' },
+      { q: 'Catering zerbitzua eskaintzen dute?', a: 'Bai, 20 laguntatik gorako ekitaldi pribatuetarako. Kontsultatu eventos@hanamirestaurante.com.' },
+      { q: 'Sake zerrenda daukate?', a: '30 sake baino gehiago ditugu Japoniako eskualde ezberdinetatik, gure sommelierrak parekatutakoak.' },
+    ],
+  },
+  ja: {
+    title: 'お問い合わせ · 花見パンプローナ',
+    desc: '花見パンプローナの住所、電話番号、営業時間、よくある質問。',
+    heading: 'お問い合わせ', phone: '電話番号', address: '住所', hours: '営業時間',
+    faqTitle: 'よくある質問',
+    schedule: [
+      { day: '火曜日〜日曜日', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
+      { day: '月曜日', closed: true },
+    ],
+    faq: [
+      { q: '予約は必要ですか？', a: '特に週末とおまかせメニューは、少なくとも48時間前の予約をお勧めします。オンラインまたは 948 00 05 47 でご予約ください。' },
+      { q: 'グルテンフリーのメニューはありますか？', a: 'はい。ほとんどのお料理にグルテンフリー対応があります。予約時にお申し付けください。' },
+      { q: 'お子様連れは可能ですか？', a: '花見は大人の体験のために設計されたファインダイニングです。夕食時間前（21:00前）はお子様も歓迎です。' },
+      { q: 'ペットは入れますか？', a: '店内へのペット入店はできません。屋外テラスではリードをつけた状態で歓迎します。' },
+      { q: 'おまかせメニューは毎日変わりますか？', a: 'はい。おまかせは毎朝市場に基づいてデザインされます。固定メニューはなく、シェフが提案し、お客様が受け入れます。' },
+      { q: '駐車場はありますか？', a: '専用駐車場はありません。最寄りはシウダデラ駐車場で、徒歩5分です。' },
+      { q: '出張ケータリングはありますか？', a: 'はい、20名様以上のプライベートイベントに対応しています。eventos@hanamirestaurante.comへお問い合わせください。' },
+      { q: '日本酒リストはありますか？', a: '日本各地から30種以上の日本酒を取り揃え、ソムリエがペアリングしています。' },
+    ],
+  },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/contacto`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content" class="bg-washi pt-32 pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="font-display-la text-5xl md:text-6xl text-sumi mb-16">{copy.heading}</h1>
+
+      <!-- Info grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-fog/10 mb-24">
+        <!-- Phone -->
+        <div class="bg-washi p-10">
+          <h2 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{copy.phone}</h2>
+          <a href="tel:+34948000547" class="font-display-la text-3xl text-sumi hover:text-urushi transition-colors block mb-2">
+            948 00 05 47
+          </a>
+          <a href="mailto:hola@hanamirestaurante.com" class="text-fog text-sm hover:text-urushi transition-colors">
+            hola@hanamirestaurante.com
+          </a>
+        </div>
+
+        <!-- Address -->
+        <div class="bg-washi p-10">
+          <h2 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{copy.address}</h2>
+          <address class="not-italic text-sumi leading-relaxed mb-4">
+            C. de Olite 5<br />31002 Pamplona<br />Navarra, España
+          </address>
+          <a
+            href="https://maps.google.com/?q=C.+de+Olite+5,+31002+Pamplona"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs uppercase tracking-widest text-urushi hover:text-gold transition-colors"
+            aria-label="Abrir en Google Maps"
+          >
+            {lang === 'en' ? 'Open in Maps →' : lang === 'eu' ? 'Mapan ireki →' : lang === 'ja' ? 'マップで開く →' : 'Abrir en Maps →'}
+          </a>
+        </div>
+
+        <!-- Schedule -->
+        <div class="bg-washi p-10">
+          <h2 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{copy.hours}</h2>
+          <ul class="space-y-3">
+            {copy.schedule.map((s) => (
+              <li class="text-sm">
+                <span class="font-medium text-sumi block">{s.day}</span>
+                {s.closed
+                  ? <span class="text-fog">{lang === 'en' ? 'Closed' : lang === 'eu' ? 'Itxita' : lang === 'ja' ? '定休日' : 'Cerrado'}</span>
+                  : <span class="text-fog">{s.lunch} · {s.dinner}</span>
+                }
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Map embed -->
+      <div class="mb-24">
+        <div class="aspect-[16/6] w-full overflow-hidden bg-fog/5">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2929.0!2d-1.6425!3d42.8126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd508e9c2a4d85b1%3A0x0!2sCalle+de+Olite+5%2C+31002+Pamplona!5e0!3m2!1ses!2ses!4v1"
+            width="100%"
+            height="100%"
+            style="border:0"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title={lang === 'en' ? 'Hanami Pamplona location map' : 'Mapa de ubicación de Hanami Pamplona'}
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-display-la text-4xl text-sumi mb-12">{copy.faqTitle}</h2>
+        <dl class="divide-y divide-fog/10">
+          {copy.faq.map((item, i) => (
+            <div class="py-6 group">
+              <dt>
+                <button
+                  class="flex w-full items-start justify-between gap-4 text-left"
+                  aria-expanded="false"
+                  aria-controls={`faq-answer-${i}`}
+                  data-faq-toggle
+                >
+                  <span class="font-display-la text-lg text-sumi">{item.q}</span>
+                  <span class="text-gold text-2xl leading-none mt-0.5 flex-shrink-0 transition-transform duration-300" aria-hidden="true" data-faq-icon>+</span>
+                </button>
+              </dt>
+              <dd id={`faq-answer-${i}`} class="hidden mt-4 text-fog text-sm leading-relaxed max-w-2xl" data-faq-answer>
+                {item.a}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  document.querySelectorAll('[data-faq-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const answer = btn.closest('div')?.querySelector('[data-faq-answer]') as HTMLElement | null;
+      const icon = btn.querySelector('[data-faq-icon]') as HTMLElement | null;
+      if (answer) answer.classList.toggle('hidden');
+      if (icon) icon.style.transform = expanded ? '' : 'rotate(45deg)';
+    });
+  });
+</script>

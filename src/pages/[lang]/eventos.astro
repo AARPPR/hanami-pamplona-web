@@ -1,11 +1,159 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import EventoForm from '../../components/EventoForm';
+import { LOCALES, type Lang } from '../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const copy = {
+  es: {
+    title: 'Eventos y grupos · Hanami Pamplona',
+    desc: 'Organiza tu cena de empresa, cumpleaños o evento privado en Hanami Pamplona.',
+    heroLabel: 'Eventos privados', heroTitle: 'Tu momento,\nnuestra escena',
+    eventTypes: [
+      { icon: '🏢', title: 'Cenas de empresa', desc: 'Espacio exclusivo para hasta 60 comensales. Menú omakase adaptado a tu presupuesto, servicio de sala privado y coordinación completa.' },
+      { icon: '🎂', title: 'Cumpleaños', desc: 'Celebra lo que importa con una experiencia diseñada a tu medida. Carta de cócteles de autor, pastel de mochi personalizado.' },
+      { icon: '💍', title: 'Celebraciones', desc: 'Compromisos, aniversarios, despedidas. Decoración minimalista japonesa, menú degustación de 8 pasos y maridaje de sake premium.' },
+      { icon: '🎓', title: 'Eventos corporativos', desc: 'Presentaciones de producto, team buildings gastronómicos, showcookings con el chef. Catering disponible fuera del local.' },
+    ],
+    formTitle: 'Cuéntanos tu evento',
+    formSub: 'Nos ponemos en contacto en menos de 24 horas.',
+    i18n: {
+      company: 'Empresa / Organización', contact: 'Nombre de contacto', email: 'Correo electrónico',
+      phone: 'Teléfono', eventType: 'Tipo de evento', guests: 'Número de asistentes',
+      date: 'Fecha tentativa', budget: 'Presupuesto por persona', notes: 'Cuéntanos más',
+      submit: 'Enviar solicitud', success: 'Solicitud recibida', required: 'Campo obligatorio',
+      successSub: 'Nuestro equipo de eventos te contactará en menos de 24 horas para diseñar vuestra experiencia.',
+      types: [
+        { value: 'empresa', label: 'Cena de empresa' }, { value: 'cumple', label: 'Cumpleaños' },
+        { value: 'boda', label: 'Celebración / Boda' }, { value: 'corporativo', label: 'Evento corporativo' },
+        { value: 'otro', label: 'Otro' },
+      ],
+    },
+  },
+  en: {
+    title: 'Events & groups · Hanami Pamplona',
+    desc: 'Organise your corporate dinner, birthday or private event at Hanami Pamplona.',
+    heroLabel: 'Private events', heroTitle: 'Your moment,\nour stage',
+    eventTypes: [
+      { icon: '🏢', title: 'Corporate dinners', desc: 'Exclusive space for up to 60 guests. Omakase menu tailored to your budget, private room service and full coordination.' },
+      { icon: '🎂', title: 'Birthdays', desc: 'Celebrate what matters with a tailor-made experience. Signature cocktail list, personalised mochi cake.' },
+      { icon: '💍', title: 'Celebrations', desc: 'Engagements, anniversaries, farewells. Minimalist Japanese décor, 8-course tasting menu and premium sake pairing.' },
+      { icon: '🎓', title: 'Corporate events', desc: 'Product launches, gastronomic team buildings, chef showcookings. Off-site catering available.' },
+    ],
+    formTitle: 'Tell us about your event',
+    formSub: 'We\'ll get back to you in under 24 hours.',
+    i18n: {
+      company: 'Company / Organisation', contact: 'Contact name', email: 'Email address',
+      phone: 'Phone', eventType: 'Event type', guests: 'Number of attendees',
+      date: 'Tentative date', budget: 'Budget per person', notes: 'Tell us more',
+      submit: 'Send request', success: 'Request received', required: 'Required field',
+      successSub: 'Our events team will contact you within 24 hours to design your experience.',
+      types: [
+        { value: 'corporate', label: 'Corporate dinner' }, { value: 'birthday', label: 'Birthday' },
+        { value: 'wedding', label: 'Celebration / Wedding' }, { value: 'event', label: 'Corporate event' },
+        { value: 'other', label: 'Other' },
+      ],
+    },
+  },
+  eu: {
+    title: 'Ekitaldiak eta taldeak · Hanami Pamplona',
+    desc: 'Antolatu zure enpresa-afaria, urtebetetzea edo ekitaldi pribatua Hanami Iruñean.',
+    heroLabel: 'Ekitaldi pribatuak', heroTitle: 'Zure unea,\ngure eszenatokia',
+    eventTypes: [
+      { icon: '🏢', title: 'Enpresa-afariak', desc: '60 gonbidaturainoko espazio esklusiboak. Zure aurrekontura egokitutako omakase menua eta zerbitzu osoa.' },
+      { icon: '🎂', title: 'Urtebetetzeak', desc: 'Ospatu garrantzitsuena eskura egindako esperientziarekin. Koktelen zerrenda eta mochi tarta pertsonalizatua.' },
+      { icon: '💍', title: 'Ospakizunak', desc: 'Konpromisoak, urteurrenak, agurrak. Japoniar dekorazio minimalista eta 8 urrats.' },
+      { icon: '🎓', title: 'Ekitaldi korporatiboak', desc: 'Produktu aurkezpenak, gastronomia team-building-ak, sukaldariaren showcooking-ak.' },
+    ],
+    formTitle: 'Kontaiguzu zure ekitaldiari buruz',
+    formSub: '24 ordu baino gutxiagotan harremanetan jarriko gara.',
+    i18n: {
+      company: 'Enpresa / Erakundea', contact: 'Kontaktu-izena', email: 'Helbide elektronikoa',
+      phone: 'Telefonoa', eventType: 'Ekitaldi mota', guests: 'Parte-hartzaile kopurua',
+      date: 'Data tentatiboa', budget: 'Aurrekontu pertsonala', notes: 'Kontaiguzu gehiago',
+      submit: 'Eskaera bidali', success: 'Eskaera jasoa', required: 'Nahitaezko eremua',
+      successSub: 'Gure ekitaldien taldeak 24 ordutan harremanetan jarriko da.',
+      types: [
+        { value: 'enpresa', label: 'Enpresa-afaria' }, { value: 'urtebete', label: 'Urtebetetzea' },
+        { value: 'ospakizun', label: 'Ospakizuna' }, { value: 'korporatiboa', label: 'Ekitaldi korporatiboa' },
+        { value: 'beste', label: 'Beste bat' },
+      ],
+    },
+  },
+  ja: {
+    title: 'イベント・グループ · 花見パンプローナ',
+    desc: '花見パンプローナで企業ディナー、誕生日、プライベートイベントを開催してください。',
+    heroLabel: 'プライベートイベント', heroTitle: 'あなたの瞬間、\n私たちの舞台',
+    eventTypes: [
+      { icon: '🏢', title: '企業ディナー', desc: '最大60名様のための専用スペース。ご予算に合わせたおまかせメニュー、個室サービス、全コーディネート。' },
+      { icon: '🎂', title: '誕生日', desc: '大切な日をオーダーメイドの体験で祝う。カクテルリストとオリジナルもちケーキ。' },
+      { icon: '💍', title: 'お祝い', desc: '婚約、記念日、お別れ。日本のミニマリズムデコレーション、8コースの試食メニューと日本酒ペアリング。' },
+      { icon: '🎓', title: '法人イベント', desc: '製品発表会、ガストロノミーチームビルディング、シェフのショーク、出張ケータリング。' },
+    ],
+    formTitle: 'イベントについてお聞かせください',
+    formSub: '24時間以内にご連絡します。',
+    i18n: {
+      company: '企業・団体名', contact: '担当者名', email: 'メールアドレス',
+      phone: '電話番号', eventType: 'イベント種別', guests: '参加人数',
+      date: '希望日', budget: '一人当たりの予算', notes: '詳細をお聞かせください',
+      submit: 'リクエスト送信', success: 'リクエストを受け付けました', required: '必須項目',
+      successSub: 'イベントチームが24時間以内にご連絡します。',
+      types: [
+        { value: 'corporate', label: '企業ディナー' }, { value: 'birthday', label: '誕生日' },
+        { value: 'wedding', label: 'お祝い' }, { value: 'event', label: '法人イベント' },
+        { value: 'other', label: 'その他' },
+      ],
+    },
+  },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/eventos`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="bg-sumi pt-36 pb-24 px-6 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.04] flex items-center justify-center pointer-events-none select-none" aria-hidden="true">
+        <span class="font-display-ja text-[22rem] leading-none">宴</span>
+      </div>
+      <div class="relative max-w-5xl mx-auto">
+        <p class="text-gold text-xs uppercase tracking-[0.3em] mb-4">{copy.heroLabel}</p>
+        <h1 class="font-display-la text-6xl md:text-7xl text-washi leading-tight whitespace-pre-line">{copy.heroTitle}</h1>
+      </div>
+    </section>
+
+    <!-- Event types -->
+    <section class="bg-washi py-24 px-6" aria-label="Tipos de evento">
+      <ul class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-px bg-fog/10" role="list">
+        {copy.eventTypes.map((ev) => (
+          <li class="bg-washi p-10">
+            <span class="text-3xl block mb-4" aria-hidden="true">{ev.icon}</span>
+            <h2 class="font-display-la text-2xl text-sumi mb-3">{ev.title}</h2>
+            <p class="text-fog text-sm leading-relaxed">{ev.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Form -->
+    <section class="bg-fog/5 border-t border-fog/10 py-24 px-6" aria-labelledby="form-heading">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-12">
+          <h2 id="form-heading" class="font-display-la text-4xl text-sumi mb-3">{copy.formTitle}</h2>
+          <p class="text-fog text-sm">{copy.formSub}</p>
+        </div>
+        <EventoForm client:visible lang={lang} i18n={copy.i18n} />
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
