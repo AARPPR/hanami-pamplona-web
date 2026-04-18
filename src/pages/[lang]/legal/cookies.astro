@@ -1,11 +1,54 @@
 ---
-import StubPage from '../../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../../i18n/index';
+import Legal from '../../../layouts/Legal.astro';
+import { LOCALES, type Lang } from '../../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const meta = {
+  es: { title: 'Política de cookies', desc: 'Información sobre el uso de cookies en hanamirestaurante.com.' },
+  en: { title: 'Cookie policy', desc: 'Information on the use of cookies at hanamirestaurante.com.' },
+  eu: { title: 'Cookie politika', desc: 'hanamirestaurante.com webgunean cookien erabilerari buruzko informazioa.' },
+  ja: { title: 'クッキーポリシー', desc: 'hanamirestaurante.comにおけるクッキーの使用について。' },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('footer.legal.privacy')} />
+
+<Legal lang={lang} title={meta.title} description={meta.desc} heading={meta.title} updated="Abril 2025">
+
+  <h2>1. ¿Qué son las cookies?</h2>
+  <p>Las cookies son pequeños archivos de texto que un sitio web almacena en tu dispositivo cuando lo visitas. Permiten que el sitio recuerde tus preferencias o analice el comportamiento de navegación.</p>
+
+  <h2>2. Cookies que utilizamos</h2>
+  <p>Este sitio web tiene una política de <strong>cookies mínimas</strong>. Únicamente usamos:</p>
+
+  <h3>Cookies técnicas (imprescindibles)</h3>
+  <p>No requieren consentimiento (art. 22.2 LSSICE):</p>
+  <ul>
+    <li><strong>Preferencia de idioma</strong> — almacena el idioma seleccionado (localStorage, no cookie). Duración: sesión.</li>
+  </ul>
+
+  <h3>Cookies analíticas (anónimas)</h3>
+  <p>Usamos <strong>Vercel Web Analytics</strong>, que analiza el tráfico de forma <em>completamente anónima</em>: no establece cookies en tu dispositivo, no registra la IP completa y no cruza datos con otras plataformas. Por este motivo no necesita consentimiento bajo el RGPD.</p>
+
+  <h2>3. Cookies de terceros</h2>
+  <p>Si utilizas el mapa de Google Maps integrado en la página de contacto, Google puede establecer sus propias cookies. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.</p>
+  <p>El mapa se carga mediante <code>iframe</code> con <code>loading="lazy"</code>, por lo que solo se activa si navegas hasta esa sección.</p>
+
+  <h2>4. Cómo gestionar las cookies</h2>
+  <p>Puedes configurar tu navegador para bloquear o eliminar cookies. Ten en cuenta que esto puede afectar a la funcionalidad del sitio:</p>
+  <ul>
+    <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a></li>
+    <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">Firefox</a></li>
+    <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a></li>
+    <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer">Edge</a></li>
+  </ul>
+
+  <h2>5. Actualizaciones</h2>
+  <p>Podemos revisar esta política si añadimos nuevas funcionalidades. La fecha de última actualización siempre figura al inicio de esta página.</p>
+
+  <h2>6. Contacto</h2>
+  <p>Consultas sobre cookies: <a href="mailto:privacidad@hanamirestaurante.com">privacidad@hanamirestaurante.com</a></p>
+
+</Legal>

@@ -1,11 +1,63 @@
 ---
-import StubPage from '../../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../../i18n/index';
+import Legal from '../../../layouts/Legal.astro';
+import { LOCALES, type Lang } from '../../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const meta = {
+  es: { title: 'Política de privacidad', desc: 'Información sobre el tratamiento de datos personales en Hanami Pamplona.' },
+  en: { title: 'Privacy policy', desc: 'Information on personal data processing at Hanami Pamplona.' },
+  eu: { title: 'Pribatutasun politika', desc: 'Datu pertsonalen tratamenduari buruzko informazioa Hanami Iruñean.' },
+  ja: { title: 'プライバシーポリシー', desc: '花見パンプローナにおける個人データの取り扱いについて。' },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('footer.legal.privacy')} />
+
+<Legal lang={lang} title={meta.title} description={meta.desc} heading={meta.title} updated="Abril 2025">
+
+  <h2>1. Responsable del tratamiento</h2>
+  <p><strong>Restaurante Hanami Pamplona S.L.</strong><br />
+  C. de Olite 5, 31002 Pamplona (Navarra)<br />
+  CIF: B-XXXXXXXX<br />
+  Email: <a href="mailto:privacidad@hanamirestaurante.com">privacidad@hanamirestaurante.com</a><br />
+  Teléfono: <a href="tel:+34948000547">948 00 05 47</a></p>
+
+  <h2>2. Datos que recogemos</h2>
+  <p>Recogemos únicamente los datos estrictamente necesarios para cada finalidad:</p>
+  <ul>
+    <li><strong>Reservas:</strong> nombre, correo electrónico, teléfono, fecha, hora, número de comensales y observaciones.</li>
+    <li><strong>Eventos:</strong> datos de la persona de contacto y de la empresa, tipo de evento y requisitos.</li>
+    <li><strong>Newsletter:</strong> dirección de correo electrónico.</li>
+    <li><strong>Navegación:</strong> datos técnicos anónimos (IP anonimizada, tipo de navegador, páginas visitadas) a través de Vercel Web Analytics.</li>
+  </ul>
+
+  <h2>3. Finalidades y base jurídica</h2>
+  <ul>
+    <li><strong>Gestión de reservas:</strong> ejecución del contrato (art. 6.1.b RGPD).</li>
+    <li><strong>Gestión de eventos:</strong> ejecución del contrato o medidas precontractuales (art. 6.1.b RGPD).</li>
+    <li><strong>Newsletter:</strong> consentimiento del interesado (art. 6.1.a RGPD). Puedes darte de baja en cualquier momento.</li>
+    <li><strong>Analítica web anónima:</strong> interés legítimo (art. 6.1.f RGPD). No utilizamos cookies de rastreo.</li>
+  </ul>
+
+  <h2>4. Conservación de datos</h2>
+  <p>Los datos de reservas y eventos se conservan durante 3 años desde la última interacción, salvo obligación legal de conservación mayor. Los datos de newsletter se mantienen hasta que el interesado solicite la baja.</p>
+
+  <h2>5. Destinatarios</h2>
+  <p>No cedemos datos a terceros salvo obligación legal. Utilizamos los siguientes encargados del tratamiento:</p>
+  <ul>
+    <li><strong>Vercel Inc.</strong> — alojamiento web (EE. UU., con garantías adecuadas bajo SCCs).</li>
+    <li><strong>Sanity Inc.</strong> — CMS de contenidos (EE. UU., con garantías adecuadas).</li>
+  </ul>
+
+  <h2>6. Derechos del interesado</h2>
+  <p>Puedes ejercer en cualquier momento los derechos de <strong>acceso, rectificación, supresión, oposición, limitación y portabilidad</strong> escribiendo a <a href="mailto:privacidad@hanamirestaurante.com">privacidad@hanamirestaurante.com</a> con copia de tu DNI. También puedes presentar una reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (aepd.es)</a>.</p>
+
+  <h2>7. Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos: cifrado TLS en tránsito, acceso restringido a los datos de producción y política de contraseñas robustas.</p>
+
+  <h2>8. Modificaciones</h2>
+  <p>Podemos actualizar esta política. La versión vigente siempre estará disponible en esta URL. Los cambios sustanciales se notificarán por correo a los suscriptores de newsletter.</p>
+
+</Legal>

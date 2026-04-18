@@ -1,11 +1,47 @@
 ---
-import StubPage from '../../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../../i18n/index';
+import Legal from '../../../layouts/Legal.astro';
+import { LOCALES, type Lang } from '../../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const meta = {
+  es: { title: 'Aviso legal', desc: 'Aviso legal e información corporativa de Hanami Pamplona.' },
+  en: { title: 'Legal notice', desc: 'Legal notice and corporate information for Hanami Pamplona.' },
+  eu: { title: 'Lege-oharra', desc: 'Hanami Iruñearen lege-oharra eta informazio korporatiboa.' },
+  ja: { title: '法的通知', desc: '花見パンプローナの法的通知と企業情報。' },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('footer.legal.privacy')} />
+
+<Legal lang={lang} title={meta.title} description={meta.desc} heading={meta.title} updated="Abril 2025">
+
+  <h2>1. Datos identificativos del titular</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSICE):</p>
+  <ul>
+    <li><strong>Denominación social:</strong> Restaurante Hanami Pamplona S.L.</li>
+    <li><strong>CIF:</strong> B-XXXXXXXX</li>
+    <li><strong>Domicilio social:</strong> C. de Olite 5, 31002 Pamplona (Navarra), España</li>
+    <li><strong>Teléfono:</strong> <a href="tel:+34948000547">948 00 05 47</a></li>
+    <li><strong>Email:</strong> <a href="mailto:hola@hanamirestaurante.com">hola@hanamirestaurante.com</a></li>
+    <li><strong>Registro Mercantil:</strong> Registro Mercantil de Navarra, Tomo X, Folio XX, Hoja NA-XXXXX</li>
+  </ul>
+
+  <h2>2. Objeto y ámbito de aplicación</h2>
+  <p>El presente Aviso Legal regula el uso del sitio web <strong>hanamirestaurante.com</strong>. El acceso al Sitio implica la aceptación plena de las presentes condiciones.</p>
+
+  <h2>3. Propiedad intelectual e industrial</h2>
+  <p>Todos los contenidos del Sitio —textos, imágenes, logotipos, diseño gráfico, código fuente, animaciones— son propiedad de Restaurante Hanami Pamplona S.L. o de sus respectivos autores, protegidos por la legislación española e internacional sobre propiedad intelectual.</p>
+  <p>Queda expresamente prohibida su reproducción, distribución, comunicación pública o transformación sin autorización expresa por escrito del titular.</p>
+
+  <h2>4. Condiciones de uso</h2>
+  <p>El usuario se compromete a utilizar el Sitio de conformidad con la ley, la moral y el orden público, y a no emplearlo para actividades ilícitas o lesivas de derechos de terceros.</p>
+
+  <h2>5. Exclusión de responsabilidad</h2>
+  <p>Hanami Pamplona no garantiza la disponibilidad continua del Sitio ni la ausencia de errores en el contenido. El Sitio puede contener enlaces a páginas de terceros sobre cuyo contenido no ejerce control alguno.</p>
+
+  <h2>6. Legislación aplicable y jurisdicción</h2>
+  <p>Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los Juzgados y Tribunales de Pamplona, con renuncia a cualquier otro fuero.</p>
+
+</Legal>

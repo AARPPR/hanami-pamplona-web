@@ -1,11 +1,62 @@
 ---
-import StubPage from '../../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../../i18n/index';
+import Legal from '../../../layouts/Legal.astro';
+import { LOCALES, type Lang } from '../../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const meta = {
+  es: { title: 'Declaración de accesibilidad', desc: 'Declaración de accesibilidad web de Hanami Pamplona conforme al RD 1112/2018.' },
+  en: { title: 'Accessibility statement', desc: 'Web accessibility statement for Hanami Pamplona.' },
+  eu: { title: 'Irisgarritasun adierazpena', desc: 'Hanami Iruñeako web irisgarritasun adierazpena.' },
+  ja: { title: 'アクセシビリティ声明', desc: '花見パンプローナのウェブアクセシビリティ声明。' },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('footer.legal.privacy')} />
+
+<Legal lang={lang} title={meta.title} description={meta.desc} heading={meta.title} updated="Abril 2025">
+
+  <h2>1. Situación de cumplimiento</h2>
+  <p>El sitio web <strong>hanamirestaurante.com</strong> aspira a cumplir con las <strong>Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, nivel AA</strong>, conforme al Real Decreto 1112/2018 sobre accesibilidad de los sitios web del sector público (aplicado como referencia de buenas prácticas para el sector privado).</p>
+  <p>Estado actual: <strong>parcialmente conforme</strong>. Estamos trabajando activamente para alcanzar la conformidad total.</p>
+
+  <h2>2. Medidas adoptadas</h2>
+  <ul>
+    <li>Atributo <code>lang</code> correcto en la etiqueta <code>&lt;html&gt;</code> para los cuatro idiomas del sitio.</li>
+    <li>Todas las imágenes incluyen texto alternativo descriptivo (<code>alt</code>).</li>
+    <li>Todos los iconos interactivos tienen <code>aria-label</code>.</li>
+    <li>Indicador de foco visible en todos los elementos interactivos.</li>
+    <li>Contraste de color mínimo 4.5:1 en texto sobre fondo.</li>
+    <li>Estructura de encabezados semántica (<code>h1</code>→<code>h2</code>→<code>h3</code>).</li>
+    <li>Navegación posible únicamente con teclado.</li>
+    <li>Animaciones desactivadas para usuarios con <code>prefers-reduced-motion</code>.</li>
+    <li>Enlace "Saltar al contenido principal" disponible (en desarrollo).</li>
+    <li>Formularios con etiquetas explícitas y mensajes de error descriptivos.</li>
+  </ul>
+
+  <h2>3. Contenido no accesible</h2>
+  <ul>
+    <li><strong>Vídeo hero:</strong> sin audiodescripción (es puramente decorativo y marcado como <code>aria-hidden</code>).</li>
+    <li><strong>Mapa de Google Maps:</strong> la accesibilidad del <code>iframe</code> depende de la plataforma de Google.</li>
+    <li><strong>Animaciones GSAP:</strong> todas están condicionadas a <code>prefers-reduced-motion: no-preference</code>.</li>
+  </ul>
+
+  <h2>4. Tecnologías utilizadas</h2>
+  <p>HTML5, CSS3 (Tailwind CSS v4), JavaScript (Astro 5, React 19), ARIA.</p>
+
+  <h2>5. Contacto y reclamaciones</h2>
+  <p>Si detectas algún problema de accesibilidad o necesitas información en un formato alternativo, ponte en contacto con nosotros:</p>
+  <ul>
+    <li>Email: <a href="mailto:accesibilidad@hanamirestaurante.com">accesibilidad@hanamirestaurante.com</a></li>
+    <li>Teléfono: <a href="tel:+34948000547">948 00 05 47</a></li>
+  </ul>
+  <p>Nos comprometemos a responder en un plazo máximo de <strong>5 días hábiles</strong>.</p>
+
+  <h2>6. Procedimiento de reclamación</h2>
+  <p>Si no estás satisfecho con nuestra respuesta, puedes presentar una reclamación ante el <a href="https://administracion.gob.es" target="_blank" rel="noopener noreferrer">Punto de Contacto de Accesibilidad del Sector Público</a>.</p>
+
+  <h2>7. Revisión y actualización</h2>
+  <p>Esta declaración se revisa anualmente y se actualiza conforme avanza el desarrollo del sitio. La fecha de última actualización figura al inicio de esta página.</p>
+
+</Legal>
