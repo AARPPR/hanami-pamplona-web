@@ -1,11 +1,136 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ReservaForm from '../../components/ReservaForm';
+import { LOCALES, type Lang } from '../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const copy = {
+  es: {
+    title: 'Reservar mesa · Hanami Pamplona',
+    desc: 'Reserva tu mesa en Hanami Pamplona. Alta cocina japonesa en el corazón de Navarra.',
+    heading: 'Reserva tu experiencia',
+    sub: 'Cada detalle, cuidado.',
+    name: 'Nombre y apellidos', email: 'Correo electrónico', phone: 'Teléfono',
+    date: 'Fecha', time: 'Hora', guests: 'Comensales',
+    notes: 'Alergias, celebraciones u observaciones',
+    submit: 'Confirmar reserva',
+    success: 'Reserva recibida',
+    successSub: 'Te enviaremos una confirmación por correo. Si necesitas cambios, llámanos al 948 00 05 47.',
+    error: 'Error al enviar. Inténtalo de nuevo.', required: 'Campo obligatorio',
+    lunch: 'Comida', dinner: 'Cena',
+    phone_link: 'O llámanos directamente', groups: 'Grupos y eventos',
+    groups_desc: 'Para grupos de más de 8 personas o cenas de empresa, contáctanos directamente.',
+    groups_cta: 'Ver opciones de eventos →', hours: 'Martes a domingo · Comida 13:30–15:30 · Cena 20:30–23:00',
+  },
+  en: {
+    title: 'Book a table · Hanami Pamplona',
+    desc: 'Book your table at Hanami Pamplona. Japanese haute cuisine in the heart of Navarra.',
+    heading: 'Reserve your experience',
+    sub: 'Every detail, cared for.',
+    name: 'Full name', email: 'Email address', phone: 'Phone',
+    date: 'Date', time: 'Time', guests: 'Guests',
+    notes: 'Allergies, celebrations or notes',
+    submit: 'Confirm reservation',
+    success: 'Reservation received',
+    successSub: 'We will send you a confirmation email. For changes call us at 948 00 05 47.',
+    error: 'Error sending. Please try again.', required: 'Required field',
+    lunch: 'Lunch', dinner: 'Dinner',
+    phone_link: 'Or call us directly', groups: 'Groups & events',
+    groups_desc: 'For groups of more than 8 or corporate dinners, contact us directly.',
+    groups_cta: 'View event options →', hours: 'Tuesday–Sunday · Lunch 13:30–15:30 · Dinner 20:30–23:00',
+  },
+  eu: {
+    title: 'Erreserbatu mahaia · Hanami Pamplona',
+    desc: 'Erreserbatu zure mahaia Hanami Iruñean.',
+    heading: 'Erreserbatu zure esperientzia',
+    sub: 'Xehetasun bakoitza, zainduta.',
+    name: 'Izen-abizenak', email: 'Helbide elektronikoa', phone: 'Telefonoa',
+    date: 'Data', time: 'Ordua', guests: 'Lagun kopurua',
+    notes: 'Alergiak, ospakizunak edo oharrak',
+    submit: 'Erreserbatu',
+    success: 'Erreserba jasoa',
+    successSub: 'Berrespena bidaliko dizugu posta elektronikoz. Aldaketak: 948 00 05 47.',
+    error: 'Errorea bidaltzean.', required: 'Nahitaezko eremua',
+    lunch: 'Bazkaria', dinner: 'Afaria',
+    phone_link: 'Edo deitu zuzenean', groups: 'Taldeak eta ekitaldiak',
+    groups_desc: '8 laguntatik gorako taldeentzat edo enpresa-afarietarako, jarri harremanetan zuzenean.',
+    groups_cta: 'Ikusi ekitaldiak →', hours: 'Asteartea-igandea · Bazkaria 13:30–15:30 · Afaria 20:30–23:00',
+  },
+  ja: {
+    title: '予約 · 花見パンプローナ',
+    desc: '花見パンプローナのテーブルを予約してください。',
+    heading: '体験を予約する',
+    sub: 'すべての細部に、心を込めて。',
+    name: 'お名前', email: 'メールアドレス', phone: '電話番号',
+    date: '日付', time: '時間', guests: '人数',
+    notes: 'アレルギー、お祝い、またはご要望',
+    submit: '予約を確認する',
+    success: '予約を受け付けました',
+    successSub: '確認メールをお送りします。変更は 948 00 05 47 まで。',
+    error: '送信エラー。もう一度お試しください。', required: '必須項目',
+    lunch: 'ランチ', dinner: 'ディナー',
+    phone_link: '直接お電話でも', groups: 'グループ・イベント',
+    groups_desc: '8名様以上のグループや企業ディナーは直接お問い合わせください。',
+    groups_cta: 'イベントを見る →', hours: '火〜日 · ランチ 13:30–15:30 · ディナー 20:30–23:00',
+  },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/reservar`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content" class="bg-washi min-h-screen">
+    <!-- Hero band -->
+    <section class="relative bg-sumi text-washi pt-40 pb-24 px-6 overflow-hidden">
+      <div class="absolute inset-0 flex items-center justify-center opacity-[0.06] select-none pointer-events-none" aria-hidden="true">
+        <span class="font-display-ja text-[22rem] leading-none">予</span>
+      </div>
+      <div class="relative max-w-3xl mx-auto text-center">
+        <p class="font-display-la text-gold text-sm uppercase tracking-[0.3em] mb-4">{copy.sub}</p>
+        <h1 class="font-display-ja text-6xl md:text-7xl mb-6">{copy.heading}</h1>
+        <p class="text-washi/60 font-display-la italic text-lg">{copy.hours}</p>
+      </div>
+    </section>
+
+    <!-- Form section -->
+    <section class="max-w-3xl mx-auto px-6 py-20">
+      <ReservaForm client:load lang={lang} i18n={copy} />
+
+      <div class="my-16 border-t border-fog/20"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-display-la text-2xl text-sumi mb-3">{copy.phone_link}</h2>
+          <a href="tel:+34948000547" class="text-urushi text-2xl font-medium hover:text-gold transition-colors">
+            948 00 05 47
+          </a>
+          <p class="text-fog text-sm mt-2">C. de Olite 5, 31002 Pamplona</p>
+        </div>
+        <div>
+          <h2 class="font-display-la text-2xl text-sumi mb-3">{copy.groups}</h2>
+          <p class="text-fog text-sm leading-relaxed mb-4">{copy.groups_desc}</p>
+          <a href={`/${lang}/eventos`} class="text-sm uppercase tracking-widest text-urushi hover:text-gold transition-colors">
+            {copy.groups_cta}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Covermanager slot -->
+    <div class="bg-fog/5 border-t border-fog/10 py-10 px-6 text-center">
+      <p class="text-fog/50 text-xs uppercase tracking-widest">
+        {lang === 'en' ? 'Online booking powered by Covermanager' : 'Reservas online · Covermanager'}
+      </p>
+      <!-- Wire: <script src="https://covermanager.com/widget.js" data-id="XXXX" defer></script> -->
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</Base>

@@ -1,11 +1,103 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ExperienciaScroll from '../../components/ExperienciaScroll';
+import { LOCALES, type Lang } from '../../i18n/index';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+const content = {
+  es: {
+    title: 'La experiencia Hanami · Pamplona',
+    desc: 'Descubre la filosofía y el concepto detrás de Hanami, el restaurante japonés de referencia en Pamplona.',
+    hero: 'La experiencia',
+    heroSub: 'Hanami: contemplar las flores que caen',
+    chapters: [
+      { kanji: '花', label: 'El nombre', align: 'left' as const, title: 'Hanami: el arte de contemplar', body: 'En japonés, 花見 (hanami) significa literalmente "observar las flores". Una práctica centenaria que invita a detenerse, presenciar la belleza efímera y saborear el momento. Esa es la filosofía que guía cada detalle de este restaurante: la atención plena aplicada a la cocina.' },
+      { kanji: '間', label: 'El espacio', align: 'right' as const, title: 'Ma: el valor del vacío', body: 'El interiorismo de Hanami abraza el concepto japonés de ma, el espacio entre las cosas. Materiales nobles —madera de roble, piedra volcánica navarra y washi artesanal— crean una atmósfera que invita a la conversación íntima sin perder la precisión de la alta cocina.' },
+      { kanji: '旬', label: 'La cocina', align: 'left' as const, title: 'Shun: de temporada, siempre', body: 'Shun es la virtud japonesa de respetar el tiempo de cada ingrediente. En Hanami, la carta cambia con las estaciones y el mercado. Trabajamos con productores navarros y pesquerías del Cantábrico, fusionando técnica japonesa con la despensa más cercana.' },
+      { kanji: '匠', label: 'El equipo', align: 'right' as const, title: 'Takumi: la maestría artesanal', body: 'Nuestro equipo ha formado junto a maestros sushiman en Tokio y Osaka. El rigor de la técnica japonesa —años de práctica para dominar el corte, el arroz y el fuego— se combina con la creatividad de quien conoce profundamente el producto local.' },
+      { kanji: '一', label: 'La visita', align: 'left' as const, title: 'Ichi-go ichi-e: este momento único', body: '一期一会: "un encuentro, una oportunidad". Cada servicio en Hanami es irrepetible. El omakase cambia con el día, las proteínas llegan esa mañana y el chef compone su propuesta según lo que el mercado ofrece. No vendrás dos veces al mismo Hanami.' },
+    ],
+  },
+  en: {
+    title: 'The Hanami experience · Pamplona',
+    desc: 'Discover the philosophy and concept behind Hanami, Pamplona\'s reference Japanese restaurant.',
+    hero: 'The experience',
+    heroSub: 'Hanami: watching the falling flowers',
+    chapters: [
+      { kanji: '花', label: 'The name', align: 'left' as const, title: 'Hanami: the art of contemplation', body: 'In Japanese, 花見 (hanami) literally means "watching flowers". A centuries-old practice inviting us to pause, witness ephemeral beauty and savour the moment. That is the philosophy guiding every detail here: mindfulness applied to cuisine.' },
+      { kanji: '間', label: 'The space', align: 'right' as const, title: 'Ma: the value of emptiness', body: 'Hanami\'s interior design embraces the Japanese concept of ma — the space between things. Noble materials — oak, Navarran volcanic stone and artisan washi — create an atmosphere for intimate conversation without sacrificing haute cuisine precision.' },
+      { kanji: '旬', label: 'The cuisine', align: 'left' as const, title: 'Shun: always in season', body: 'Shun is the Japanese virtue of respecting each ingredient\'s own time. At Hanami, the menu changes with the seasons and the market. We work with Navarran producers and Cantabrian fisheries, fusing Japanese technique with the closest larder.' },
+      { kanji: '匠', label: 'The team', align: 'right' as const, title: 'Takumi: artisanal mastery', body: 'Our team trained alongside master sushimen in Tokyo and Osaka. The rigour of Japanese technique — years of practice to master the cut, the rice, the fire — combines with the creativity of those who know local produce intimately.' },
+      { kanji: '一', label: 'The visit', align: 'left' as const, title: 'Ichi-go ichi-e: this unique moment', body: '一期一会: "one time, one meeting". Every service at Hanami is unrepeatable. The omakase changes daily, proteins arrive that morning, and the chef composes around what the market offers. You will never visit the same Hanami twice.' },
+    ],
+  },
+  eu: {
+    title: 'Hanami esperientzia · Iruñea',
+    desc: 'Aurkitu Hanamiaren filosofia eta kontzeptua, Iruñeko japoniar jatetxe erreferentzia.',
+    hero: 'Esperientzia',
+    heroSub: 'Hanami: erortzeko loreak behatzea',
+    chapters: [
+      { kanji: '花', label: 'Izena', align: 'left' as const, title: 'Hanami: behatzearen artea', body: 'Japonieraz, 花見 (hanami) "loreak behatzea" esan nahi du. Gelditzeko, edertasun iragankorraz ohartzeko eta unea dastatzeko praktika. Hori da jatetxe honen filosofia: arreta plena sukaldaritzan aplikatua.' },
+      { kanji: '間', label: 'Espazioa', align: 'right' as const, title: 'Ma: hutsaren balioa', body: 'Hanamiaren barne-diseinuak japoniar ma kontzeptua besarkatzen du — gauzen arteko espazioa. Material nobleak — haritza, Nafarroako harri bolkanikoa eta eskuzko washi — giro intimoa sortzen dute.' },
+      { kanji: '旬', label: 'Sukaldaritza', align: 'left' as const, title: 'Shun: beti sasoikoa', body: 'Shun bakoitzaren osagaiaren denbora errespetatzeko japoniar bertutea da. Hanamin, karta urtaro eta merkatuaren arabera aldatzen da. Nafarroako ekoizleekin eta Kantauriko arrantxaleekin lan egiten dugu.' },
+      { kanji: '匠', label: 'Taldea', align: 'right' as const, title: 'Takumi: artisau-trebetasuna', body: 'Gure taldeak Tokioko eta Osakako sushiman maistreekin ikasi du. Japoniar teknikaren zorroztasuna —urteak mozketaren, arrozaren eta suaren menperatzen— bertako produktuaren ezagutza sakonarekin konbinatzen da.' },
+      { kanji: '一', label: 'Bisita', align: 'left' as const, title: 'Ichi-go ichi-e: une bakarra', body: '一期一会: "behin bateko topaketa". Hanamieko zerbitzu bakoitza errepikaezia da. Omakasea egunero aldatzen da, proteiak goizean iristen dira eta sukaldaria merkatuak eskaintzen duenaren arabera konposatzen du.' },
+    ],
+  },
+  ja: {
+    title: '花見の体験 · パンプローナ',
+    desc: 'パンプローナの日本料理レストラン、花見の哲学とコンセプトをご紹介します。',
+    hero: '体験',
+    heroSub: '花見：散る花を眺める',
+    chapters: [
+      { kanji: '花', label: '名前の由来', align: 'left' as const, title: '花見：観察の芸術', body: '花見とは、文字通り「花を観る」こと。何世紀にもわたる日本の慣習であり、立ち止まり、儚い美しさを目に焼き付け、この瞬間を味わう実践です。それがこのレストランのすべての細部を導く哲学です。' },
+      { kanji: '間', label: '空間', align: 'right' as const, title: '間：余白の価値', body: '花見のインテリアは、日本の「間」の概念を体現しています。オーク材、ナバラの火山岩、手漉き和紙など素材が、高度な料理の精密さを損なわずに親密な会話のための雰囲気を作り出します。' },
+      { kanji: '旬', label: '料理', align: 'left' as const, title: '旬：常に季節のものを', body: '旬とは、それぞれの食材の時季を尊重する日本の美徳です。花見ではメニューが季節と市場に合わせて変わります。ナバラの生産者とカンタブリアの漁業者と協力し、日本の技術と最も身近な食材を融合させています。' },
+      { kanji: '匠', label: 'チーム', align: 'right' as const, title: '匠：職人の技', body: '私たちのチームは東京と大阪の寿司職人のもとで修行しました。包丁さばき、シャリ、火加減を極めるための日本料理の厳格さが、地元の食材を深く知る創造性と組み合わさっています。' },
+      { kanji: '一', label: '訪問', align: 'left' as const, title: '一期一会：この唯一の瞬間', body: '一期一会。花見でのひとつひとつのサービスは繰り返せないものです。おまかせは毎日変わり、食材はその朝入荷し、シェフは市場が提供するものに合わせて構成します。同じ花見には二度と来られません。' },
+    ],
+  },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={content.title} description={content.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/experiencia`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="relative bg-sumi min-h-[60vh] flex items-end pb-20 px-6 overflow-hidden">
+      <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none" aria-hidden="true">
+        <span class="font-display-ja text-[30rem] leading-none">花</span>
+      </div>
+      <div class="relative max-w-5xl mx-auto pt-40">
+        <p class="font-display-la text-gold text-sm uppercase tracking-[0.3em] mb-4">{content.hero}</p>
+        <h1 class="font-display-ja text-6xl md:text-8xl text-washi leading-none mb-6">花見</h1>
+        <p class="font-display-la text-washi/60 italic text-xl md:text-2xl max-w-xl">{content.heroSub}</p>
+      </div>
+    </section>
+
+    <!-- Chapters with GSAP scroll -->
+    <section class="bg-washi py-24">
+      <ExperienciaScroll client:visible chapters={content.chapters} />
+    </section>
+
+    <!-- CTA final -->
+    <section class="bg-urushi py-24 px-6 text-center">
+      <h2 class="font-display-la text-washi text-4xl md:text-5xl mb-8">
+        {lang === 'en' ? 'Live the experience' : lang === 'eu' ? 'Bizi ezazu esperientzia' : lang === 'ja' ? '体験を生きる' : 'Vive la experiencia'}
+      </h2>
+      <a href={`/${lang}/reservar`} class="inline-block border border-washi text-washi text-sm uppercase tracking-widest px-10 py-4 hover:bg-washi hover:text-sumi transition-colors">
+        {lang === 'en' ? 'Book a table' : lang === 'eu' ? 'Erreserbatu mahaia' : lang === 'ja' ? 'テーブルを予約する' : 'Reservar mesa'}
+      </a>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>

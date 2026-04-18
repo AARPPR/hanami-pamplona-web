@@ -1,0 +1,103 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { LOCALES, type Lang } from '../../../i18n/index';
+import { sanityClient, urlFor, type SanityPost } from '../../../lib/sanity';
+
+export async function getStaticPaths() {
+  const posts = await sanityClient.fetch<(SanityPost & { idioma: string })[]>(
+    `*[_type == "post"]{ slug, idioma }`
+  ).catch(() => []);
+
+  return LOCALES.flatMap((lang) =>
+    posts
+      .filter((p) => p.idioma === lang)
+      .map((p) => ({ params: { lang, slug: p.slug.current } }))
+  );
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+
+const post = await sanityClient
+  .fetch<SanityPost & { contenido: any[] }>(
+    `*[_type == "post" && slug.current == $slug][0]{ _id, titulo, slug, fecha, hero, resumen, autor, contenido }`,
+    { slug }
+  )
+  .catch(() => null);
+
+if (!post) return Astro.redirect(`/${lang}/diario`, 302);
+
+const heroUrl = post.hero ? urlFor(post.hero).width(1200).height(600).auto('format').url() : null;
+---
+
+<Base
+  lang={lang}
+  title={`${post.titulo} · Hanami Pamplona`}
+  description={post.resumen ?? post.titulo}
+  ogImage={heroUrl ?? undefined}
+  canonicalUrl={`https://hanamirestaurante.com/${lang}/diario/${slug}`}
+>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content" class="bg-washi pt-32 pb-24">
+    <!-- Hero image -->
+    {heroUrl && (
+      <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="aspect-[16/7] overflow-hidden">
+          <img src={heroUrl} alt={post.titulo} width="1200" height="525" class="w-full h-full object-cover" loading="eager" />
+        </div>
+      </div>
+    )}
+
+    <article class="max-w-2xl mx-auto px-6">
+      <!-- Meta -->
+      <div class="flex items-center gap-3 mb-6 text-xs text-fog uppercase tracking-wide">
+        <a href={`/${lang}/diario`} class="hover:text-urushi transition-colors">
+          {lang === 'en' ? '← Journal' : lang === 'eu' ? '← Egunkaria' : lang === 'ja' ? '← 日記' : '← Diario'}
+        </a>
+        <span aria-hidden>·</span>
+        <time datetime={post.fecha}>
+          {new Date(post.fecha).toLocaleDateString(
+            lang === 'ja' ? 'ja-JP' : lang === 'en' ? 'en-US' : lang === 'eu' ? 'eu' : 'es-ES',
+            { year: 'numeric', month: 'long', day: 'numeric' }
+          )}
+        </time>
+        {post.autor && <><span aria-hidden>·</span><span>{post.autor}</span></>}
+      </div>
+
+      <h1 class="font-display-la text-4xl md:text-5xl text-sumi mb-8 leading-tight">{post.titulo}</h1>
+
+      {post.resumen && (
+        <p class="font-display-la italic text-fog text-xl mb-10 leading-relaxed border-l-2 border-gold pl-5">{post.resumen}</p>
+      )}
+
+      <!-- Portable text rendered as HTML — basic block types -->
+      <div class="prose prose-stone max-w-none font-body text-sumi">
+        {post.contenido?.map((block: any) => {
+          if (block._type === 'block') {
+            const Tag = block.style === 'h2' ? 'h2' : block.style === 'h3' ? 'h3' : 'p';
+            const text = block.children?.map((c: any) => c.text).join('') ?? '';
+            return <Tag class={Tag === 'p' ? 'mb-5 leading-relaxed text-fog' : 'font-display-la text-2xl text-sumi mt-10 mb-4'}>{text}</Tag>;
+          }
+          if (block._type === 'image' && block.asset) {
+            return (
+              <figure class="my-10">
+                <img
+                  src={urlFor(block).width(800).auto('format').url()}
+                  alt={block.alt ?? ''}
+                  loading="lazy"
+                  width="800"
+                  class="w-full"
+                />
+              </figure>
+            );
+          }
+          return null;
+        })}
+      </div>
+    </article>
+  </main>
+
+  <Footer lang={lang} />
+</Base>

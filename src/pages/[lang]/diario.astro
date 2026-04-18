@@ -1,11 +1,99 @@
 ---
-import StubPage from '../../components/StubPage.astro';
-import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LOCALES, type Lang } from '../../i18n/index';
+import { sanityClient, urlFor, type SanityPost } from '../../lib/sanity';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
+
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
+
+let posts: SanityPost[] = [];
+try {
+  posts = await sanityClient.fetch<SanityPost[]>(
+    `*[_type == "post" && idioma == $lang] | order(fecha desc) { _id, titulo, slug, fecha, hero, resumen, autor }`,
+    { lang }
+  );
+} catch { /* empty during build if Sanity unreachable */ }
+
+const labels = {
+  es: { title: 'Diario Hanami', desc: 'Reflexiones, temporadas y cocina japonesa desde Pamplona.', readmore: 'Leer más', empty: 'Próximamente — el diario está en preparación.' },
+  en: { title: 'Hanami Journal', desc: 'Reflections, seasons and Japanese cuisine from Pamplona.', readmore: 'Read more', empty: 'Coming soon — the journal is in preparation.' },
+  eu: { title: 'Hanami Egunkaria', desc: 'Hausnarketak, urtaroak eta japoniar sukaldaritza Iruñeatik.', readmore: 'Gehiago irakurri', empty: 'Laster — egunkaria prestatzen ari da.' },
+  ja: { title: '花見日記', desc: 'パンプローナからの日本料理の思索と季節。', readmore: '続きを読む', empty: 'もうすぐ — 日記は準備中です。' },
+}[lang];
 ---
-<StubPage lang={lang} titleKey="nav.home" heading={t('nav.home')} />
+
+<Base lang={lang} title={`${labels.title} · Hanami Pamplona`} description={labels.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/diario`}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content" class="bg-washi min-h-screen pt-36 pb-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="mb-16 border-b border-fog/20 pb-10">
+        <p class="text-xs uppercase tracking-[0.3em] text-urushi mb-3">Journal</p>
+        <h1 class="font-display-ja text-6xl md:text-7xl text-sumi">{labels.title}</h1>
+      </div>
+
+      {posts.length === 0 ? (
+        <div class="text-center py-32">
+          <p class="font-display-ja text-7xl text-fog/20 mb-6">見</p>
+          <p class="text-fog">{labels.empty}</p>
+        </div>
+      ) : (
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16" role="list">
+          {posts.map((post, i) => (
+            <li>
+              <article class="group">
+                <a href={`/${lang}/diario/${post.slug.current}`} class="block">
+                  <!-- Image -->
+                  <div class="aspect-[4/3] bg-sakura/20 overflow-hidden mb-5">
+                    {post.hero ? (
+                      <img
+                        src={urlFor(post.hero).width(600).height(450).auto('format').url()}
+                        alt={post.titulo}
+                        loading={i < 3 ? 'eager' : 'lazy'}
+                        width="600"
+                        height="450"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : (
+                      <div class="w-full h-full flex items-center justify-center font-display-ja text-5xl text-fog/20" aria-hidden="true">見</div>
+                    )}
+                  </div>
+                  <!-- Meta -->
+                  <div class="flex items-center gap-3 mb-3">
+                    <time class="text-xs text-fog uppercase tracking-wide" datetime={post.fecha}>
+                      {new Date(post.fecha).toLocaleDateString(
+                        lang === 'ja' ? 'ja-JP' : lang === 'en' ? 'en-US' : lang === 'eu' ? 'eu' : 'es-ES',
+                        { year: 'numeric', month: 'long', day: 'numeric' }
+                      )}
+                    </time>
+                    {post.autor && (
+                      <>
+                        <span class="text-fog/30" aria-hidden>·</span>
+                        <span class="text-xs text-fog">{post.autor}</span>
+                      </>
+                    )}
+                  </div>
+                  <h2 class="font-display-la text-xl text-sumi leading-snug group-hover:text-urushi transition-colors mb-3">
+                    {post.titulo}
+                  </h2>
+                  {post.resumen && (
+                    <p class="text-fog text-sm leading-relaxed line-clamp-3 mb-4">{post.resumen}</p>
+                  )}
+                  <span class="text-xs uppercase tracking-widest text-urushi">{labels.readmore} →</span>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
