@@ -68,7 +68,7 @@ export interface SanityPost {
 export const PLATOS_QUERY = `*[_type == "plato" && disponible != false] | order(categoria->orden asc, orden asc) {
   _id, titulo, descripcion, precio, orden, destacado,
   foto, alergenos, sinGluten, vegano, crudo, picante,
-  categoria->{ _id, nombre, slug }
+  categoria->{ _id, nombre, slug, orden }
 }`;
 
 export const CATEGORIAS_QUERY = `*[_type == "categoria"] | order(orden asc) {
