@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SakuraCanvas from '../../components/SakuraCanvas';
+import SignatureDishes from '../../components/SignatureDishes';
+import { useTranslations, LOCALES, type Lang } from '../../i18n/index';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+
+const signatureDishes = [
+  { title: 'Maguro Tataki', description: 'Atún rojo sellado con salsa ponzu y jengibre fresco', tag: 'Crudo', image: '' },
+  { title: 'Wagyu Nigiri', description: 'Wagyu A5 atemperado sobre arroz de grano corto japonés', tag: 'Nigirizushi', image: '' },
+  { title: 'Uni Chawanmushi', description: 'Flan de huevo dashi con erizo de mar y trufa de temporada', tag: 'Cocina caliente', image: '' },
+  { title: 'Hamachi Carpaccio', description: 'Pez limón con aceite de sésamo tostado y flor de sal', tag: 'Crudo', image: '' },
+  { title: 'Miso Black Cod', description: 'Bacalao negro marinado 72h en miso blanco, acompañado de daikon', tag: 'Cocina caliente', image: '' },
+  { title: 'Omakase Sashimi', description: 'Selección del chef según mercado: 9 piezas de temporada', tag: 'Sashimi', image: '' },
+];
+
+const recentPosts = [
+  { title: 'La filosofía del omakase', date: '2026-03-15', slug: 'filosofia-omakase' },
+  { title: 'Sakura en primavera: temporada de flores', date: '2026-03-28', slug: 'sakura-primavera' },
+  { title: 'Nuestro arroz: el corazón del nigiri', date: '2026-04-10', slug: 'arroz-nigiri' },
+];
+---
+
+<Base
+  lang={lang}
+  title={t('meta.home.title')}
+  description={t('meta.home.description')}
+  canonicalUrl={`https://hanamirestaurante.com/${lang}`}
+>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+
+  <main id="main-content">
+    <!-- ── HERO ──────────────────────────────────────────────── -->
+    <section
+      class="relative h-svh min-h-screen flex items-center justify-center overflow-hidden bg-sumi"
+      aria-label="Hero"
+    >
+      <!-- Video background -->
+      <video
+        class="absolute inset-0 w-full h-full object-cover opacity-50"
+        muted
+        playsinline
+        preload="metadata"
+        autoplay
+        loop
+        aria-hidden="true"
+      >
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Sakura petals canvas (motion-safe only) -->
+      <div class="motion-safe:block hidden absolute inset-0 z-10">
+        <SakuraCanvas client:only="react" />
+      </div>
+
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-sumi/40 z-10" aria-hidden="true"></div>
+
+      <!-- Content -->
+      <div class="relative z-20 text-center text-washi px-6">
+        <!-- Animated kanji SVG stroke-draw -->
+        <div class="mb-6" aria-hidden="true">
+          <svg
+            class="hero-kanji mx-auto"
+            width="120"
+            height="120"
+            viewBox="0 0 120 120"
+            fill="none"
+            aria-hidden="true"
+          >
+            <!-- Simplified 花 character path (decorative) -->
+            <text
+              x="50%"
+              y="50%"
+              dominant-baseline="middle"
+              text-anchor="middle"
+              font-family="'Shippori Mincho', serif"
+              font-size="96"
+              fill="#FFF6EB"
+              opacity="0.9"
+            >花</text>
+          </svg>
+        </div>
+
+        <p class="font-display-la text-gold text-sm uppercase tracking-[0.3em] mb-4">
+          Pamplona
+        </p>
+        <h1 class="font-display-ja text-6xl md:text-8xl lg:text-9xl mb-6 leading-none">
+          {t('hero.title')}
+        </h1>
+        <p class="font-display-la text-washi/80 text-lg md:text-2xl italic font-light mb-10 max-w-xl mx-auto">
+          {t('hero.subtitle')}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href={`/${lang}/reservar`}
+            class="bg-urushi text-washi text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:bg-gold transition-colors"
+          >
+            {t('hero.cta')}
+          </a>
+          <a
+            href={`/${lang}/carta`}
+            class="border border-washi/60 text-washi text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:border-gold hover:text-gold transition-colors"
+          >
+            {t('nav.menu')}
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-washi/60" aria-hidden="true">
+        <span class="text-xs uppercase tracking-widest">{t('hero.discover')}</span>
+        <div class="w-px h-12 bg-washi/30 animate-pulse"></div>
+      </div>
+    </section>
+
+    <!-- ── SIGNATURE DISHES (GSAP pinned scroll) ─────────────── -->
+    <SignatureDishes
+      client:visible
+      dishes={signatureDishes}
+      sectionTitle={t('signature.title')}
+      sectionSubtitle={t('signature.subtitle')}
+    />
+
+    <!-- ── RESERVE CTA ────────────────────────────────────────── -->
+    <section class="bg-urushi py-24 px-6 text-center" aria-labelledby="reserve-heading">
+      <p class="font-display-la text-sakura italic text-lg mb-2">{t('reserve.subtitle')}</p>
+      <h2 id="reserve-heading" class="font-display-la text-washi text-5xl md:text-6xl mb-8">
+        {t('reserve.title')}
+      </h2>
+      <a
+        href={`/${lang}/reservar`}
+        class="inline-block border border-washi text-washi text-sm uppercase tracking-widest px-10 py-4 hover:bg-washi hover:text-sumi transition-colors"
+      >
+        {t('reserve.cta')}
+      </a>
+    </section>
+
+    <!-- ── BLOG POSTS ─────────────────────────────────────────── -->
+    <section class="bg-washi py-24 px-6" aria-labelledby="blog-heading">
+      <div class="max-w-7xl mx-auto">
+        <h2 id="blog-heading" class="font-display-la text-sumi text-4xl md:text-5xl mb-12 text-center">
+          {t('blog.title')}
+        </h2>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-8" role="list">
+          {recentPosts.map((post) => (
+            <li>
+              <article class="group">
+                <a href={`/${lang}/diario/${post.slug}`} class="block">
+                  <div class="aspect-video bg-sakura/30 mb-4 overflow-hidden group-hover:bg-sakura/50 transition-colors">
+                    <div class="w-full h-full flex items-center justify-center text-fog/30 font-display-ja text-4xl" aria-hidden="true">
+                      見
+                    </div>
+                  </div>
+                  <time class="text-xs text-fog uppercase tracking-widest block mb-2" datetime={post.date}>
+                    {new Date(post.date).toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'eu' ? 'eu' : lang === 'en' ? 'en-US' : 'es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </time>
+                  <h3 class="font-display-la text-xl text-sumi group-hover:text-urushi transition-colors mb-3">
+                    {post.title}
+                  </h3>
+                  <span class="text-sm text-urushi uppercase tracking-widest">{t('blog.readmore')} →</span>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .hero-kanji {
+    filter: drop-shadow(0 0 40px rgba(184, 137, 74, 0.4));
+  }
+</style>

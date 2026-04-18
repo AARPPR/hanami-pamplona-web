@@ -1,0 +1,11 @@
+---
+import StubPage from '../../components/StubPage.astro';
+import { LOCALES, useTranslations, type Lang } from '../../i18n/index';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+---
+<StubPage lang={lang} titleKey="nav.menu" heading={t('nav.menu')} />

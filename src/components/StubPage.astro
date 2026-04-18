@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { useTranslations, type Lang } from '../i18n/index';
+
+interface Props {
+  lang: Lang;
+  titleKey: string;
+  heading: string;
+}
+
+const { lang, titleKey, heading } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} title={heading + ' · Hanami Pamplona'} description={heading}>
+  <Header lang={lang} currentPath={Astro.url.pathname} />
+  <main id="main-content" class="min-h-screen bg-washi pt-32 pb-24 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-display-la text-5xl text-sumi mb-8">{heading}</h1>
+      <p class="text-fog">Contenido próximamente.</p>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Base>
