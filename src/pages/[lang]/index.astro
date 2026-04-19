@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import SakuraCanvas from '../../components/SakuraCanvas';
 import SignatureDishes from '../../components/SignatureDishes';
 import { useTranslations, LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -19,11 +20,11 @@ const signatureDishes = [
   { title: 'Uni Chawanmushi', description: 'Flan de huevo dashi al vapor con erizo de mar Hokkaido y trufa negra de temporada. Textura de seda. Sabor de océano profundo.', tag: 'Caliente', categorySlug: 'caliente' },
   { title: 'Hamachi Carpaccio', description: 'Pez limón salvaje laminado al milímetro, aceite de sésamo tostado, flor de sal y yuzu. Lo crudo como cumbre de la precisión.', tag: 'Sashimi', categorySlug: 'sashimi' },
   { title: 'Miso Black Cod', description: 'Bacalao negro de Alaska, marinado 48 horas en shiro miso, sake y mirin. Glaseado a la brasa de binchotan. La grasa cede. El miso carameliza.', tag: 'Caliente', categorySlug: 'caliente' },
-  { title: 'Omakase Sashimi', description: 'Nueve piezas de pescado de temporada seleccionadas por el chef según el mercado del día. Sin carta. Sin límites. Solo confianza.', tag: 'Omakase', categorySlug: 'omakase' },
+  { title: 'Gran Sashimi del chef', description: 'Nueve piezas de pescado de temporada seleccionadas según el mercado del día. El buffet en su máxima expresión: sin limitaciones, sin sorpresas de precio.', tag: 'Sashimi', categorySlug: 'sashimi' },
 ];
 
 const recentPosts = [
-  { title: 'La filosofía del omakase', date: '2026-03-15', slug: 'filosofia-omakase' },
+  { title: 'La filosofía del buffet japonés', date: '2026-03-15', slug: 'filosofia-buffet-japones' },
   { title: 'Sakura en primavera: temporada de flores', date: '2026-03-28', slug: 'sakura-primavera' },
   { title: 'Nuestro arroz: el corazón del nigiri', date: '2026-04-10', slug: 'arroz-nigiri' },
 ];
@@ -33,7 +34,7 @@ const recentPosts = [
   lang={lang}
   title={t('meta.home.title')}
   description={t('meta.home.description')}
-  canonicalUrl={`https://hanamirestaurante.com/${lang}`}
+  canonicalUrl={`${SITE_URL}/${lang}`}
 >
   <Header lang={lang} currentPath={Astro.url.pathname} />
 

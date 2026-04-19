@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ReservaForm from '../../components/ReservaForm';
 import { LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -14,8 +15,8 @@ const { lang } = Astro.params as { lang: Lang };
 const copy = {
   es: {
     title: 'Reservar mesa · Hanami Pamplona',
-    desc: 'Reserva tu mesa en Hanami Pamplona. Alta cocina japonesa en el corazón de Navarra.',
-    heading: 'Reserva tu experiencia',
+    desc: 'Reserva tu mesa en Hanami Pamplona. Buffet japonés premium en el corazón de Navarra.',
+    heading: 'Reserva tu mesa',
     sub: 'Cada detalle, cuidado.',
     name: 'Nombre y apellidos', email: 'Correo electrónico', phone: 'Teléfono',
     date: 'Fecha', time: 'Hora', guests: 'Comensales',
@@ -27,11 +28,11 @@ const copy = {
     lunch: 'Comida', dinner: 'Cena',
     phone_link: 'O llámanos directamente', groups: 'Grupos y eventos',
     groups_desc: 'Para grupos de más de 8 personas o cenas de empresa, contáctanos directamente.',
-    groups_cta: 'Ver opciones de eventos →', hours: 'Martes a domingo · Comida 13:30–15:30 · Cena 20:30–23:00',
+    groups_cta: 'Ver opciones de eventos →', hours: 'Lunes a domingo · Comida 13:00–16:30 · Cena 20:00–23:30',
   },
   en: {
     title: 'Book a table · Hanami Pamplona',
-    desc: 'Book your table at Hanami Pamplona. Japanese haute cuisine in the heart of Navarra.',
+    desc: 'Book your table at Hanami Pamplona. Premium Japanese buffet in the heart of Navarra.',
     heading: 'Reserve your experience',
     sub: 'Every detail, cared for.',
     name: 'Full name', email: 'Email address', phone: 'Phone',
@@ -44,7 +45,7 @@ const copy = {
     lunch: 'Lunch', dinner: 'Dinner',
     phone_link: 'Or call us directly', groups: 'Groups & events',
     groups_desc: 'For groups of more than 8 or corporate dinners, contact us directly.',
-    groups_cta: 'View event options →', hours: 'Tuesday–Sunday · Lunch 13:30–15:30 · Dinner 20:30–23:00',
+    groups_cta: 'View event options →', hours: 'Monday–Sunday · Lunch 13:00–16:30 · Dinner 20:00–23:30',
   },
   eu: {
     title: 'Erreserbatu mahaia · Hanami Pamplona',
@@ -61,7 +62,7 @@ const copy = {
     lunch: 'Bazkaria', dinner: 'Afaria',
     phone_link: 'Edo deitu zuzenean', groups: 'Taldeak eta ekitaldiak',
     groups_desc: '8 laguntatik gorako taldeentzat edo enpresa-afarietarako, jarri harremanetan zuzenean.',
-    groups_cta: 'Ikusi ekitaldiak →', hours: 'Asteartea-igandea · Bazkaria 13:30–15:30 · Afaria 20:30–23:00',
+    groups_cta: 'Ikusi ekitaldiak →', hours: 'Astelehena-igandea · Bazkaria 13:00–16:30 · Afaria 20:00–23:30',
   },
   ja: {
     title: '予約 · 花見パンプローナ',
@@ -78,12 +79,12 @@ const copy = {
     lunch: 'ランチ', dinner: 'ディナー',
     phone_link: '直接お電話でも', groups: 'グループ・イベント',
     groups_desc: '8名様以上のグループや企業ディナーは直接お問い合わせください。',
-    groups_cta: 'イベントを見る →', hours: '火〜日 · ランチ 13:30–15:30 · ディナー 20:30–23:00',
+    groups_cta: 'イベントを見る →', hours: '月〜日 · ランチ 13:00–16:30 · ディナー 20:00–23:30',
   },
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/reservar`}>
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`${SITE_URL}/${lang}/reservar`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content" class="bg-washi min-h-screen">

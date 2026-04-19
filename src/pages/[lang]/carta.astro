@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../consts';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import CartaFilters from '../../components/CartaFilters';
@@ -40,7 +41,7 @@ const i18n = {
   lang={lang}
   title={`${t('nav.menu')} · Hanami Pamplona`}
   description={lang === 'en' ? 'Discover our full menu with 190 Japanese dishes — sushi, sashimi, hot dishes and desserts.' : 'Descubre nuestra carta con 190 platos japoneses — sushi, sashimi, cocina caliente y postres.'}
-  canonicalUrl={`https://hanamirestaurante.com/${lang}/carta`}
+  canonicalUrl={`${SITE_URL}/${lang}/carta`}
 >
   <Header lang={lang} currentPath={Astro.url.pathname} />
 

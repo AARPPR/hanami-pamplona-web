@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import EventoForm from '../../components/EventoForm';
 import { LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -17,9 +18,9 @@ const copy = {
     desc: 'Organiza tu cena de empresa, cumpleaños o evento privado en Hanami Pamplona.',
     heroLabel: 'Eventos privados', heroTitle: 'Tu momento,\nnuestra escena',
     eventTypes: [
-      { icon: '🏢', title: 'Cenas de empresa', desc: 'Espacio exclusivo para hasta 60 comensales. Menú omakase adaptado a tu presupuesto, servicio de sala privado y coordinación completa.' },
+      { icon: '🏢', title: 'Cenas de empresa', desc: 'Espacio exclusivo para hasta 60 comensales. Buffet japonés a precio cerrado, servicio de sala privado y coordinación completa.' },
       { icon: '🎂', title: 'Cumpleaños', desc: 'Celebra lo que importa con una experiencia diseñada a tu medida. Carta de cócteles de autor, pastel de mochi personalizado.' },
-      { icon: '💍', title: 'Celebraciones', desc: 'Compromisos, aniversarios, despedidas. Decoración minimalista japonesa, menú degustación de 8 pasos y maridaje de sake premium.' },
+      { icon: '💍', title: 'Celebraciones', desc: 'Compromisos, aniversarios, despedidas. Decoración minimalista japonesa, buffet premium sin límite y maridaje de sake.' },
       { icon: '🎓', title: 'Eventos corporativos', desc: 'Presentaciones de producto, team buildings gastronómicos, showcookings con el chef. Catering disponible fuera del local.' },
     ],
     formTitle: 'Cuéntanos tu evento',
@@ -42,9 +43,9 @@ const copy = {
     desc: 'Organise your corporate dinner, birthday or private event at Hanami Pamplona.',
     heroLabel: 'Private events', heroTitle: 'Your moment,\nour stage',
     eventTypes: [
-      { icon: '🏢', title: 'Corporate dinners', desc: 'Exclusive space for up to 60 guests. Omakase menu tailored to your budget, private room service and full coordination.' },
+      { icon: '🏢', title: 'Corporate dinners', desc: 'Exclusive space for up to 60 guests. Fixed-price Japanese buffet tailored to your budget, private room service and full coordination.' },
       { icon: '🎂', title: 'Birthdays', desc: 'Celebrate what matters with a tailor-made experience. Signature cocktail list, personalised mochi cake.' },
-      { icon: '💍', title: 'Celebrations', desc: 'Engagements, anniversaries, farewells. Minimalist Japanese décor, 8-course tasting menu and premium sake pairing.' },
+      { icon: '💍', title: 'Celebrations', desc: 'Engagements, anniversaries, farewells. Minimalist Japanese décor, unlimited premium buffet and sake pairing.' },
       { icon: '🎓', title: 'Corporate events', desc: 'Product launches, gastronomic team buildings, chef showcookings. Off-site catering available.' },
     ],
     formTitle: 'Tell us about your event',
@@ -67,7 +68,7 @@ const copy = {
     desc: 'Antolatu zure enpresa-afaria, urtebetetzea edo ekitaldi pribatua Hanami Iruñean.',
     heroLabel: 'Ekitaldi pribatuak', heroTitle: 'Zure unea,\ngure eszenatokia',
     eventTypes: [
-      { icon: '🏢', title: 'Enpresa-afariak', desc: '60 gonbidaturainoko espazio esklusiboak. Zure aurrekontura egokitutako omakase menua eta zerbitzu osoa.' },
+      { icon: '🏢', title: 'Enpresa-afariak', desc: '60 gonbidaturainoko espazio esklusiboak. Prezio itxiko japoniar buffeta zure aurrekonturara egokituta eta zerbitzu osoa.' },
       { icon: '🎂', title: 'Urtebetetzeak', desc: 'Ospatu garrantzitsuena eskura egindako esperientziarekin. Koktelen zerrenda eta mochi tarta pertsonalizatua.' },
       { icon: '💍', title: 'Ospakizunak', desc: 'Konpromisoak, urteurrenak, agurrak. Japoniar dekorazio minimalista eta 8 urrats.' },
       { icon: '🎓', title: 'Ekitaldi korporatiboak', desc: 'Produktu aurkezpenak, gastronomia team-building-ak, sukaldariaren showcooking-ak.' },
@@ -115,7 +116,7 @@ const copy = {
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/eventos`}>
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`${SITE_URL}/${lang}/eventos`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content">

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL, PHONE, PHONE_DISPLAY } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -17,18 +18,17 @@ const copy = {
     heading: 'Contacto', phone: 'Teléfono', address: 'Dirección', hours: 'Horarios',
     faqTitle: 'Preguntas frecuentes',
     schedule: [
-      { day: 'Martes – Domingo', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
-      { day: 'Lunes', closed: true },
+      { day: 'Lunes – Domingo', lunch: '13:00 – 16:30', dinner: '20:00 – 23:30' },
     ],
     faq: [
-      { q: '¿Es necesario reservar?', a: 'Recomendamos reservar con al menos 48 horas de antelación, especialmente para fines de semana y el menú omakase. Puedes reservar online o llamando al 948 00 05 47.' },
+      { q: '¿Es necesario reservar?', a: 'Recomendamos reservar con al menos 24 horas de antelación, especialmente para fines de semana. Puedes reservar online o llamando al 948 00 05 47.' },
       { q: '¿Tienen menú para celíacos?', a: 'Sí. Contamos con adaptaciones sin gluten para la mayoría de nuestros platos. Indícalo al reservar y nuestro equipo lo tendrá en cuenta desde la cocina.' },
-      { q: '¿Puedo ir con niños?', a: 'Hanami es un espacio de alta cocina pensado para una experiencia adulta. Los niños son bienvenidos fuera del horario de cenas (antes de las 21:00).' },
+      { q: '¿Puedo ir con niños?', a: 'Sí. El formato buffet es ideal para familias. Los niños menores de 3 años no pagan y los menores de 10 tienen precio reducido.' },
       { q: '¿Admiten perros?', a: 'No admitimos mascotas en el interior. Contamos con terraza exterior donde son bienvenidos con correa.' },
-      { q: '¿El menú omakase cambia cada día?', a: 'Sí. El omakase se diseña cada mañana en función del mercado. No hay carta fija: el chef propone y el comensal acepta.' },
+      { q: '¿Cómo funciona el buffet?', a: 'El formato es buffet a precio cerrado con pedido en mesa por iPad. Cada 5 minutos podéis pedir hasta 5 platos nuevos. Sin límite de rondas durante el servicio.' },
       { q: '¿Tienen parking?', a: 'No disponemos de parking propio. El más cercano es el parking de la Ciudadela, a 5 minutos a pie.' },
-      { q: '¿Hacen catering fuera del local?', a: 'Sí, para eventos privados de más de 20 personas. Consulta condiciones en eventos@hanamirestaurante.com.' },
-      { q: '¿Tienen carta de sake?', a: 'Contamos con una selección de más de 30 sakes de distintas regiones de Japón, maridados por nuestro sumiller.' },
+      { q: '¿Hacen eventos privados?', a: 'Sí, para eventos privados de más de 20 personas. Escríbenos a través del formulario de contacto.' },
+      { q: '¿Tienen carta de sake?', a: 'Contamos con una selección de sakes de distintas regiones de Japón, maridados por nuestro equipo de sala.' },
     ],
   },
   en: {
@@ -37,18 +37,17 @@ const copy = {
     heading: 'Contact', phone: 'Phone', address: 'Address', hours: 'Hours',
     faqTitle: 'Frequently asked questions',
     schedule: [
-      { day: 'Tuesday – Sunday', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
-      { day: 'Monday', closed: true },
+      { day: 'Monday – Sunday', lunch: '13:00 – 16:30', dinner: '20:00 – 23:30' },
     ],
     faq: [
-      { q: 'Is a reservation required?', a: 'We recommend booking at least 48 hours in advance, especially for weekends and the omakase menu. Book online or call 948 00 05 47.' },
+      { q: 'Is a reservation required?', a: 'We recommend booking at least 24 hours in advance, especially for weekends. Book online or call 948 00 05 47.' },
       { q: 'Do you have a gluten-free menu?', a: 'Yes. We offer gluten-free adaptations for most dishes. Please mention it when booking.' },
-      { q: 'Can I bring children?', a: 'Hanami is a fine dining space designed for an adult experience. Children are welcome outside dinner hours (before 21:00).' },
+      { q: 'Can I bring children?', a: 'Yes. The buffet format is ideal for families. Children under 3 eat free and under 10 get a reduced price.' },
       { q: 'Are pets allowed?', a: 'No pets inside. Our outdoor terrace welcomes them on a lead.' },
-      { q: 'Does the omakase menu change daily?', a: 'Yes. The omakase is designed each morning based on the market. There is no fixed menu: the chef proposes, the guest accepts.' },
+      { q: 'How does the buffet work?', a: 'It is a fixed-price buffet ordered at the table via iPad. Every 5 minutes you can order up to 5 new dishes, with unlimited rounds during the service.' },
       { q: 'Is there parking nearby?', a: 'We have no private parking. The nearest is Parking Ciudadela, a 5-minute walk.' },
-      { q: 'Do you offer off-site catering?', a: 'Yes, for private events of 20+ people. Enquire at eventos@hanamirestaurante.com.' },
-      { q: 'Do you have a sake list?', a: 'We have a selection of 30+ sakes from different regions of Japan, paired by our sommelier.' },
+      { q: 'Do you hold private events?', a: 'Yes, for private events of 20+ people. Contact us via the form.' },
+      { q: 'Do you have a sake list?', a: 'We have a selection of sakes from different regions of Japan, paired by our team.' },
     ],
   },
   eu: {
@@ -57,18 +56,17 @@ const copy = {
     heading: 'Kontaktua', phone: 'Telefonoa', address: 'Helbidea', hours: 'Ordutegiak',
     faqTitle: 'Ohiko galderak',
     schedule: [
-      { day: 'Asteartea – Igandea', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
-      { day: 'Astelehena', closed: true },
+      { day: 'Astelehena – Igandea', lunch: '13:00 – 16:30', dinner: '20:00 – 23:30' },
     ],
     faq: [
-      { q: 'Erreserbatu behar da?', a: 'Gutxienez 48 ordu lehenago erreserbatzea gomendatzen dugu, batez ere asteburuetan eta omakase menurako.' },
+      { q: 'Erreserbatu behar da?', a: 'Gutxienez 24 ordu lehenago erreserbatzea gomendatzen dugu, batez ere asteburuetan. Erreserbatu online edo 948 00 05 47 deituz.' },
       { q: 'Glutenik gabeko menua daukate?', a: 'Bai. Plater gehienetarako egokitzapen glutenik gabeak ditugu. Erreserbatzean adierazi.' },
-      { q: 'Umeekin joan daiteke?', a: 'Hanami helduenrako esperientzia gisa diseinatutako espazioa da. Umeak ongi etorriak dira afari ordutegiaren aurretik (21:00 baino lehen).' },
+      { q: 'Umeekin joan daiteke?', a: 'Bai. Buffet formatua familientzat ezin hobea da. 3 urte azpikoak doan eta 10 urte azpikoek prezio murriztua dute.' },
       { q: 'Animaliak onartzen al dituzte?', a: 'Ez barneko espazioan. Terraza kanpokoan ongi etorriak dira lazo batekin.' },
-      { q: 'Omakase menua egunero aldatzen da?', a: 'Bai. Omakasea goizean diseinatzen da merkatuaren arabera. Ez dago menu finkorik.' },
+      { q: 'Nola funtzionatzen du buffet-ak?', a: 'Prezio itxiko buffeta da, iPadez mahaian eskatzen dena. 5 minutuero 5 plater berri eska ditzakezue, zerbitzu osoan zehar.' },
       { q: 'Aparkalekurik dago?', a: 'Ez daukagu aparkalekurik. Hurbilena Ciudadelako aparkalekua da, oinez 5 minutura.' },
-      { q: 'Catering zerbitzua eskaintzen dute?', a: 'Bai, 20 laguntatik gorako ekitaldi pribatuetarako. Kontsultatu eventos@hanamirestaurante.com.' },
-      { q: 'Sake zerrenda daukate?', a: '30 sake baino gehiago ditugu Japoniako eskualde ezberdinetatik, gure sommelierrak parekatutakoak.' },
+      { q: 'Ekitaldi pribatuak egiten dituzte?', a: 'Bai, 20 laguntatik gorako ekitaldi pribatuetarako. Jarri harremanetan formularioaren bidez.' },
+      { q: 'Sake zerrenda daukate?', a: 'Japoniako eskualde ezberdinetatik datorrena sake hautaketa daukagu, gure salako taldeak parekatutakoak.' },
     ],
   },
   ja: {
@@ -77,24 +75,23 @@ const copy = {
     heading: 'お問い合わせ', phone: '電話番号', address: '住所', hours: '営業時間',
     faqTitle: 'よくある質問',
     schedule: [
-      { day: '火曜日〜日曜日', lunch: '13:30 – 15:30', dinner: '20:30 – 23:00' },
-      { day: '月曜日', closed: true },
+      { day: '月曜日〜日曜日', lunch: '13:00 – 16:30', dinner: '20:00 – 23:30' },
     ],
     faq: [
-      { q: '予約は必要ですか？', a: '特に週末とおまかせメニューは、少なくとも48時間前の予約をお勧めします。オンラインまたは 948 00 05 47 でご予約ください。' },
+      { q: '予約は必要ですか？', a: '特に週末は、少なくとも24時間前の予約をお勧めします。オンラインまたは 948 00 05 47 でご予約ください。' },
       { q: 'グルテンフリーのメニューはありますか？', a: 'はい。ほとんどのお料理にグルテンフリー対応があります。予約時にお申し付けください。' },
-      { q: 'お子様連れは可能ですか？', a: '花見は大人の体験のために設計されたファインダイニングです。夕食時間前（21:00前）はお子様も歓迎です。' },
+      { q: 'お子様連れは可能ですか？', a: 'はい。ビュッフェ形式はご家族に最適です。3歳未満は無料、10歳未満は割引価格でご利用いただけます。' },
       { q: 'ペットは入れますか？', a: '店内へのペット入店はできません。屋外テラスではリードをつけた状態で歓迎します。' },
-      { q: 'おまかせメニューは毎日変わりますか？', a: 'はい。おまかせは毎朝市場に基づいてデザインされます。固定メニューはなく、シェフが提案し、お客様が受け入れます。' },
+      { q: 'ビュッフェはどのように機能しますか？', a: '定額制のビュッフェで、iPadで注文します。5分ごとに最大5品を注文でき、サービス中は何ラウンドでも注文可能です。' },
       { q: '駐車場はありますか？', a: '専用駐車場はありません。最寄りはシウダデラ駐車場で、徒歩5分です。' },
-      { q: '出張ケータリングはありますか？', a: 'はい、20名様以上のプライベートイベントに対応しています。eventos@hanamirestaurante.comへお問い合わせください。' },
-      { q: '日本酒リストはありますか？', a: '日本各地から30種以上の日本酒を取り揃え、ソムリエがペアリングしています。' },
+      { q: 'プライベートイベントは可能ですか？', a: 'はい、20名様以上のプライベートイベントに対応しています。お問い合わせフォームよりご連絡ください。' },
+      { q: '日本酒リストはありますか？', a: '日本各地から厳選した日本酒を取り揃え、スタッフがペアリングしています。' },
     ],
   },
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/contacto`}>
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`${SITE_URL}/${lang}/contacto`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content" class="bg-washi pt-32 pb-24">
@@ -106,11 +103,8 @@ const copy = {
         <!-- Phone -->
         <div class="bg-washi p-10">
           <h2 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{copy.phone}</h2>
-          <a href="tel:+34948000547" class="font-display-la text-3xl text-sumi hover:text-urushi transition-colors block mb-2">
-            948 00 05 47
-          </a>
-          <a href="mailto:hola@hanamirestaurante.com" class="text-fog text-sm hover:text-urushi transition-colors">
-            hola@hanamirestaurante.com
+          <a href={`tel:${PHONE}`} class="font-display-la text-3xl text-sumi hover:text-urushi transition-colors block mb-2">
+            {PHONE_DISPLAY}
           </a>
         </div>
 

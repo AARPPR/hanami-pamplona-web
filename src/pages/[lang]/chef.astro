@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -16,7 +17,7 @@ const copy = {
     desc: 'Conoce al equipo detrás de Hanami Pamplona. Formación en Tokio y Osaka, raíces en Navarra.',
     heroLabel: 'El equipo', heroTitle: '匠 Takumi', heroSub: 'La maestría como práctica diaria',
     chefTitle: 'Chef ejecutivo', chefName: 'Hiroshi Nakamura', chefQuote: '"El sushi perfecto no existe. Existe el sushi de hoy, con el producto de hoy y las manos de hoy."',
-    chefBio: 'Nacido en Kioto, Hiroshi lleva 20 años perfeccionando su técnica entre Japón y España. Se formó durante ocho años bajo la tutela del maestro Jiro Ono en Tokio antes de abrir su propio obrador en San Sebastián. En 2022 eligió Pamplona para su proyecto más personal: un restaurante donde la alta cocina japonesa dialoga con el producto navarro.',
+    chefBio: 'Nacido en Kioto, Hiroshi lleva 20 años perfeccionando su técnica entre Japón y España. Se formó durante ocho años bajo la tutela de maestros sushiman en Tokio y Osaka antes de abrir su propio obrador en San Sebastián. En 2022 eligió Pamplona para su proyecto más personal: un buffet japonés de autor donde la cocina japonesa dialoga con el producto navarro.',
     chefBio2: 'Su filosofía es austera y directa: el ingrediente manda, la técnica sirve, el ego sobra. Cada mañana visita el mercado de Pamplona y las pescaderías del Cantábrico antes de diseñar el menú del día.',
     team: 'El equipo',
     teamDesc: 'Un grupo de profesionales formados en Japón, España y Francia que comparten una obsesión: que cada visita a Hanami sea irrepetible.',
@@ -40,7 +41,7 @@ const copy = {
     desc: 'Meet the team behind Hanami Pamplona. Trained in Tokyo and Osaka, rooted in Navarra.',
     heroLabel: 'The team', heroTitle: '匠 Takumi', heroSub: 'Mastery as a daily practice',
     chefTitle: 'Executive chef', chefName: 'Hiroshi Nakamura', chefQuote: '"The perfect sushi does not exist. There is today\'s sushi, with today\'s product and today\'s hands."',
-    chefBio: 'Born in Kyoto, Hiroshi has spent 20 years refining his technique between Japan and Spain. He trained for eight years under master Jiro Ono in Tokyo before opening his own workshop in San Sebastián. In 2022 he chose Pamplona for his most personal project: a restaurant where Japanese haute cuisine converses with Navarran produce.',
+    chefBio: 'Born in Kyoto, Hiroshi has spent 20 years refining his technique between Japan and Spain. He trained for eight years under master sushimen in Tokyo and Osaka before opening his own workshop in San Sebastián. In 2022 he chose Pamplona for his most personal project: a premium Japanese buffet where Japanese cuisine converses with Navarran produce.',
     chefBio2: 'His philosophy is austere and direct: the ingredient commands, technique serves, ego is superfluous. Each morning he visits Pamplona\'s market and Cantabrian fishmongers before designing the day\'s menu.',
     team: 'The team',
     teamDesc: 'A group of professionals trained in Japan, Spain and France sharing one obsession: making every visit to Hanami unrepeatable.',
@@ -110,7 +111,7 @@ const copy = {
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/chef`}>
+<Base lang={lang} title={copy.title} description={copy.desc} canonicalUrl={`${SITE_URL}/${lang}/chef`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content">

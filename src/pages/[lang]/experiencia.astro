@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ExperienciaScroll from '../../components/ExperienciaScroll';
 import { LOCALES, type Lang } from '../../i18n/index';
+import { SITE_URL } from '../../consts';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -19,10 +20,10 @@ const content = {
     heroSub: 'Hanami: contemplar las flores que caen',
     chapters: [
       { kanji: '花', label: 'El nombre', align: 'left' as const, title: 'Hanami: el arte de contemplar', body: 'En japonés, 花見 (hanami) significa literalmente "observar las flores". Una práctica centenaria que invita a detenerse, presenciar la belleza efímera y saborear el momento. Esa es la filosofía que guía cada detalle de este restaurante: la atención plena aplicada a la cocina.' },
-      { kanji: '間', label: 'El espacio', align: 'right' as const, title: 'Ma: el valor del vacío', body: 'El interiorismo de Hanami abraza el concepto japonés de ma, el espacio entre las cosas. Materiales nobles —madera de roble, piedra volcánica navarra y washi artesanal— crean una atmósfera que invita a la conversación íntima sin perder la precisión de la alta cocina.' },
+      { kanji: '間', label: 'El espacio', align: 'right' as const, title: 'Ma: el valor del vacío', body: 'El interiorismo de Hanami abraza el concepto japonés de ma, el espacio entre las cosas. Materiales nobles —madera de roble, piedra volcánica navarra y washi artesanal— crean una atmósfera que invita a la conversación íntima y a disfrutar sin prisa de cada plato del buffet.' },
       { kanji: '旬', label: 'La cocina', align: 'left' as const, title: 'Shun: de temporada, siempre', body: 'Shun es la virtud japonesa de respetar el tiempo de cada ingrediente. En Hanami, la carta cambia con las estaciones y el mercado. Trabajamos con productores navarros y pesquerías del Cantábrico, fusionando técnica japonesa con la despensa más cercana.' },
       { kanji: '匠', label: 'El equipo', align: 'right' as const, title: 'Takumi: la maestría artesanal', body: 'Nuestro equipo ha formado junto a maestros sushiman en Tokio y Osaka. El rigor de la técnica japonesa —años de práctica para dominar el corte, el arroz y el fuego— se combina con la creatividad de quien conoce profundamente el producto local.' },
-      { kanji: '一', label: 'La visita', align: 'left' as const, title: 'Ichi-go ichi-e: este momento único', body: '一期一会: "un encuentro, una oportunidad". Cada servicio en Hanami es irrepetible. El omakase cambia con el día, las proteínas llegan esa mañana y el chef compone su propuesta según lo que el mercado ofrece. No vendrás dos veces al mismo Hanami.' },
+      { kanji: '一', label: 'La visita', align: 'left' as const, title: 'Ichi-go ichi-e: este momento único', body: '一期一会: "un encuentro, una oportunidad". Cada servicio en Hanami es irrepetible. Los 190 platos se renuevan con la temporada, las proteínas llegan esa mañana y el chef compone su propuesta según lo que el mercado ofrece. No vendrás dos veces al mismo Hanami.' },
     ],
   },
   en: {
@@ -32,10 +33,10 @@ const content = {
     heroSub: 'Hanami: watching the falling flowers',
     chapters: [
       { kanji: '花', label: 'The name', align: 'left' as const, title: 'Hanami: the art of contemplation', body: 'In Japanese, 花見 (hanami) literally means "watching flowers". A centuries-old practice inviting us to pause, witness ephemeral beauty and savour the moment. That is the philosophy guiding every detail here: mindfulness applied to cuisine.' },
-      { kanji: '間', label: 'The space', align: 'right' as const, title: 'Ma: the value of emptiness', body: 'Hanami\'s interior design embraces the Japanese concept of ma — the space between things. Noble materials — oak, Navarran volcanic stone and artisan washi — create an atmosphere for intimate conversation without sacrificing haute cuisine precision.' },
+      { kanji: '間', label: 'The space', align: 'right' as const, title: 'Ma: the value of emptiness', body: 'Hanami\'s interior design embraces the Japanese concept of ma — the space between things. Noble materials — oak, Navarran volcanic stone and artisan washi — create an atmosphere for intimate conversation and unhurried enjoyment of every buffet dish.' },
       { kanji: '旬', label: 'The cuisine', align: 'left' as const, title: 'Shun: always in season', body: 'Shun is the Japanese virtue of respecting each ingredient\'s own time. At Hanami, the menu changes with the seasons and the market. We work with Navarran producers and Cantabrian fisheries, fusing Japanese technique with the closest larder.' },
       { kanji: '匠', label: 'The team', align: 'right' as const, title: 'Takumi: artisanal mastery', body: 'Our team trained alongside master sushimen in Tokyo and Osaka. The rigour of Japanese technique — years of practice to master the cut, the rice, the fire — combines with the creativity of those who know local produce intimately.' },
-      { kanji: '一', label: 'The visit', align: 'left' as const, title: 'Ichi-go ichi-e: this unique moment', body: '一期一会: "one time, one meeting". Every service at Hanami is unrepeatable. The omakase changes daily, proteins arrive that morning, and the chef composes around what the market offers. You will never visit the same Hanami twice.' },
+      { kanji: '一', label: 'The visit', align: 'left' as const, title: 'Ichi-go ichi-e: this unique moment', body: '一期一会: "one time, one meeting". Every service at Hanami is unrepeatable. The 190-dish selection rotates with the seasons, proteins arrive that morning, and the chef curates around what the market offers. You will never visit the same Hanami twice.' },
     ],
   },
   eu: {
@@ -48,7 +49,7 @@ const content = {
       { kanji: '間', label: 'Espazioa', align: 'right' as const, title: 'Ma: hutsaren balioa', body: 'Hanamiaren barne-diseinuak japoniar ma kontzeptua besarkatzen du — gauzen arteko espazioa. Material nobleak — haritza, Nafarroako harri bolkanikoa eta eskuzko washi — giro intimoa sortzen dute.' },
       { kanji: '旬', label: 'Sukaldaritza', align: 'left' as const, title: 'Shun: beti sasoikoa', body: 'Shun bakoitzaren osagaiaren denbora errespetatzeko japoniar bertutea da. Hanamin, karta urtaro eta merkatuaren arabera aldatzen da. Nafarroako ekoizleekin eta Kantauriko arrantxaleekin lan egiten dugu.' },
       { kanji: '匠', label: 'Taldea', align: 'right' as const, title: 'Takumi: artisau-trebetasuna', body: 'Gure taldeak Tokioko eta Osakako sushiman maistreekin ikasi du. Japoniar teknikaren zorroztasuna —urteak mozketaren, arrozaren eta suaren menperatzen— bertako produktuaren ezagutza sakonarekin konbinatzen da.' },
-      { kanji: '一', label: 'Bisita', align: 'left' as const, title: 'Ichi-go ichi-e: une bakarra', body: '一期一会: "behin bateko topaketa". Hanamieko zerbitzu bakoitza errepikaezia da. Omakasea egunero aldatzen da, proteiak goizean iristen dira eta sukaldaria merkatuak eskaintzen duenaren arabera konposatzen du.' },
+      { kanji: '一', label: 'Bisita', align: 'left' as const, title: 'Ichi-go ichi-e: une bakarra', body: '一期一会: "behin bateko topaketa". Hanamieko zerbitzu bakoitza errepikaezia da. 190 platereko hautaketa sasoiarekin aldatzen da, proteiak goizean iristen dira eta sukaldaria merkatuak eskaintzen duenaren arabera antolatzen du.' },
     ],
   },
   ja: {
@@ -61,13 +62,13 @@ const content = {
       { kanji: '間', label: '空間', align: 'right' as const, title: '間：余白の価値', body: '花見のインテリアは、日本の「間」の概念を体現しています。オーク材、ナバラの火山岩、手漉き和紙など素材が、高度な料理の精密さを損なわずに親密な会話のための雰囲気を作り出します。' },
       { kanji: '旬', label: '料理', align: 'left' as const, title: '旬：常に季節のものを', body: '旬とは、それぞれの食材の時季を尊重する日本の美徳です。花見ではメニューが季節と市場に合わせて変わります。ナバラの生産者とカンタブリアの漁業者と協力し、日本の技術と最も身近な食材を融合させています。' },
       { kanji: '匠', label: 'チーム', align: 'right' as const, title: '匠：職人の技', body: '私たちのチームは東京と大阪の寿司職人のもとで修行しました。包丁さばき、シャリ、火加減を極めるための日本料理の厳格さが、地元の食材を深く知る創造性と組み合わさっています。' },
-      { kanji: '一', label: '訪問', align: 'left' as const, title: '一期一会：この唯一の瞬間', body: '一期一会。花見でのひとつひとつのサービスは繰り返せないものです。おまかせは毎日変わり、食材はその朝入荷し、シェフは市場が提供するものに合わせて構成します。同じ花見には二度と来られません。' },
+      { kanji: '一', label: '訪問', align: 'left' as const, title: '一期一会：この唯一の瞬間', body: '一期一会。花見でのひとつひとつのサービスは繰り返せないものです。190品のセレクションは季節とともに変わり、食材はその朝入荷し、シェフは市場が提供するものに合わせて構成します。同じ花見には二度と来られません。' },
     ],
   },
 }[lang];
 ---
 
-<Base lang={lang} title={content.title} description={content.desc} canonicalUrl={`https://hanamirestaurante.com/${lang}/experiencia`}>
+<Base lang={lang} title={content.title} description={content.desc} canonicalUrl={`${SITE_URL}/${lang}/experiencia`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content">
