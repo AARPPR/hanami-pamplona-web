@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Lang } from '../i18n/index';
+import NewsletterForm from './NewsletterForm';
 
 interface Props {
   lang: Lang;
@@ -31,7 +32,6 @@ const t = useTranslations(lang);
       <ul class="text-fog text-sm space-y-1">
         <li>{t('footer.schedule.lunch')}</li>
         <li>{t('footer.schedule.dinner')}</li>
-        <li>{t('footer.schedule.closed')}</li>
       </ul>
     </div>
 
@@ -54,31 +54,33 @@ const t = useTranslations(lang);
     <!-- Newsletter + Social -->
     <div>
       <h3 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{t('footer.newsletter')}</h3>
-      <form class="flex flex-col gap-2" onsubmit="return false;" aria-label="Formulario newsletter">
-        <label for="newsletter-email" class="sr-only">{t('footer.newsletter.placeholder')}</label>
-        <input
-          id="newsletter-email"
-          type="email"
-          placeholder={t('footer.newsletter.placeholder')}
-          class="bg-transparent border border-fog/40 px-4 py-2 text-sm text-washi placeholder:text-fog focus:outline-none focus:border-gold"
-          autocomplete="email"
-        />
-        <button
-          type="submit"
-          class="bg-urushi text-washi text-sm uppercase tracking-widest px-4 py-2 hover:bg-gold transition-colors"
-        >
-          {t('footer.newsletter.cta')}
-        </button>
-      </form>
+      <NewsletterForm
+        client:visible
+        label={t('footer.newsletter')}
+        placeholder={t('footer.newsletter.placeholder')}
+        cta={t('footer.newsletter.cta')}
+      />
 
       <!-- Social links -->
       <div class="flex gap-4 mt-6" aria-label="Redes sociales">
-        <a href="https://instagram.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Instagram de Hanami">
+        <a
+          href="https://www.instagram.com/hanamipamplona/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-fog hover:text-gold transition-colors"
+          aria-label="Instagram de Hanami Pamplona"
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
           </svg>
         </a>
-        <a href="https://facebook.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Facebook de Hanami">
+        <a
+          href="https://www.facebook.com/p/Hanami-Pamplona-61550723526751/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-fog hover:text-gold transition-colors"
+          aria-label="Facebook de Hanami Pamplona"
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
           </svg>
@@ -92,11 +94,20 @@ const t = useTranslations(lang);
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-fog">
       <p>© {new Date().getFullYear()} Hanami Pamplona. Todos los derechos reservados.</p>
       <nav aria-label="Legal">
-        <ul class="flex gap-4">
+        <ul class="flex flex-wrap gap-4 items-center">
           <li><a href={`/${lang}/legal/privacidad`} class="hover:text-gold transition-colors">{t('footer.legal.privacy')}</a></li>
           <li><a href={`/${lang}/legal/cookies`} class="hover:text-gold transition-colors">{t('footer.legal.cookies')}</a></li>
           <li><a href={`/${lang}/legal/aviso-legal`} class="hover:text-gold transition-colors">{t('footer.legal.notice')}</a></li>
           <li><a href={`/${lang}/legal/accesibilidad`} class="hover:text-gold transition-colors">{t('footer.legal.accessibility')}</a></li>
+          <li>
+            <button
+              type="button"
+              onclick="window.__hanamiOpenCookies && window.__hanamiOpenCookies()"
+              class="hover:text-gold transition-colors underline underline-offset-2 cursor-pointer"
+            >
+              {t('footer.legal.cookiePrefs')}
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
