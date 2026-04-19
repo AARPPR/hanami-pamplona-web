@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang } from '../i18n/index';
+import { SITE_URL } from '../consts';
 
 interface Props {
   lang: Lang;
@@ -15,7 +16,7 @@ interface Props {
 const { lang, title, description, heading, updated } = Astro.props;
 ---
 
-<Base lang={lang} title={`${title} · Hanami Pamplona`} description={description} canonicalUrl={`https://hanamirestaurante.com${Astro.url.pathname}`}>
+<Base lang={lang} title={`${title} · Hanami Pamplona`} description={description} canonicalUrl={`${SITE_URL}${Astro.url.pathname}`}>
   <Header lang={lang} currentPath={Astro.url.pathname} />
 
   <main id="main-content" class="bg-washi pt-36 pb-24 px-6">

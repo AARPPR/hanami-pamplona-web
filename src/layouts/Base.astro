@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { hreflangMap, LOCALES, type Lang } from '../i18n/index';
+import { SITE_URL, SITE_NAME, PHONE, ADDRESS, SOCIAL, HOURS } from '../consts';
 
 interface Props {
   lang: Lang;
@@ -11,32 +12,44 @@ interface Props {
 }
 
 const { lang, title, description, ogImage, canonicalUrl } = Astro.props;
-const siteUrl = 'https://hanamirestaurante.com';
 const currentPath = Astro.url.pathname;
-const ogImg = ogImage ?? `${siteUrl}/og-default.jpg`;
+const resolvedCanonical = canonicalUrl ?? `${SITE_URL}${currentPath}`;
+const ogImg = ogImage ?? `${SITE_URL}/og-default.jpg`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
-  name: 'Hanami Pamplona',
-  image: `${siteUrl}/og-default.jpg`,
+  name: SITE_NAME,
+  image: `${SITE_URL}/og-default.jpg`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'C. de Olite 5',
-    addressLocality: 'Pamplona',
-    postalCode: '31002',
-    addressCountry: 'ES',
+    streetAddress: ADDRESS.streetAddress,
+    addressLocality: ADDRESS.addressLocality,
+    postalCode: ADDRESS.postalCode,
+    addressRegion: ADDRESS.addressRegion,
+    addressCountry: ADDRESS.addressCountry,
   },
-  telephone: '+34948000547',
-  url: siteUrl,
+  telephone: PHONE,
+  url: SITE_URL,
   servesCuisine: 'Japanese',
   priceRange: '€€',
   acceptsReservations: true,
-  menu: `${siteUrl}/es/carta`,
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '13:30', closes: '15:30' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '20:30', closes: '23:00' },
-  ],
+  menu: `${SITE_URL}/${lang}/carta`,
+  sameAs: [SOCIAL.instagram, SOCIAL.facebook],
+  openingHoursSpecification: HOURS.flatMap(h => [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${h.day}`,
+      opens: h.lunch.split('-')[0],
+      closes: h.lunch.split('-')[1],
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${h.day}`,
+      opens: h.dinner.split('-')[0],
+      closes: h.dinner.split('-')[1],
+    },
+  ]),
 };
 ---
 
@@ -48,23 +61,23 @@ const jsonLd = {
     <meta name="description" content={description} />
     <title>{title}</title>
 
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="canonical" href={resolvedCanonical} />
 
     {LOCALES.map((l) => (
       <link
         rel="alternate"
         hreflang={hreflangMap[l]}
-        href={`${siteUrl}${currentPath.replace(`/${lang}/`, `/${l}/`)}`}
+        href={`${SITE_URL}${currentPath.replace(`/${lang}/`, `/${l}/`)}`}
       />
     ))}
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${currentPath.replace(`/${lang}/`, '/es/')}`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${currentPath.replace(`/${lang}/`, '/es/')}`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImg} />
-    <meta property="og:url" content={canonicalUrl ?? `${siteUrl}${currentPath}`} />
+    <meta property="og:url" content={resolvedCanonical} />
     <meta property="og:locale" content={hreflangMap[lang]} />
 
     <!-- Twitter Card -->
