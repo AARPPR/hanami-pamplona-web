@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Lang } from '../i18n/index';
+import { PHONE, PHONE_DISPLAY, SOCIAL } from '../consts';
 
 interface Props {
   lang: Lang;
@@ -18,8 +19,8 @@ const t = useTranslations(lang);
       <address class="not-italic text-fog text-sm leading-relaxed space-y-1">
         <p>{t('footer.address')}</p>
         <p>
-          <a href="tel:+34948000547" class="hover:text-gold transition-colors" aria-label="Llamar al restaurante">
-            {t('footer.phone')}
+          <a href={`tel:${PHONE}`} class="hover:text-gold transition-colors" aria-label="Llamar al restaurante">
+            {PHONE_DISPLAY}
           </a>
         </p>
       </address>
@@ -29,10 +30,11 @@ const t = useTranslations(lang);
     <div>
       <h3 class="font-display-la text-sm uppercase tracking-widest text-gold mb-4">{t('footer.schedule')}</h3>
       <ul class="text-fog text-sm space-y-1">
+        <li>{t('footer.schedule.days')}</li>
         <li>{t('footer.schedule.lunch')}</li>
         <li>{t('footer.schedule.dinner')}</li>
-        <li>{t('footer.schedule.closed')}</li>
       </ul>
+      <p class="text-fog/60 text-xs mt-3">{t('footer.schedule.price')}</p>
     </div>
 
     <!-- Map static placeholder -->
@@ -73,12 +75,24 @@ const t = useTranslations(lang);
 
       <!-- Social links -->
       <div class="flex gap-4 mt-6" aria-label="Redes sociales">
-        <a href="https://instagram.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Instagram de Hanami">
+        <a
+          href={SOCIAL.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-fog hover:text-gold transition-colors"
+          aria-label="Hanami Pamplona en Instagram"
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
           </svg>
         </a>
-        <a href="https://facebook.com/hanamirestaurante" target="_blank" rel="noopener noreferrer" class="text-fog hover:text-gold transition-colors" aria-label="Facebook de Hanami">
+        <a
+          href={SOCIAL.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-fog hover:text-gold transition-colors"
+          aria-label="Hanami Pamplona en Facebook"
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
           </svg>
