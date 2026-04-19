@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CookieBanner from '../components/CookieBanner';
 import { hreflangMap, LOCALES, type Lang } from '../i18n/index';
 
 interface Props {
@@ -96,6 +97,11 @@ const jsonLd = {
   </head>
   <body class="bg-washi text-sumi antialiased">
     <slot />
+    <CookieBanner
+      client:idle
+      lang={lang}
+      cookiesUrl={`/${lang}/legal/cookies`}
+    />
     <!-- Lenis smooth scroll (respects prefers-reduced-motion) -->
     <script>
       import Lenis from 'lenis';
