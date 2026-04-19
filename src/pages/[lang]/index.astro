@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import HanamiKanji from '../../components/HanamiKanji.astro';
 import SakuraCanvas from '../../components/SakuraCanvas';
 import SignatureDishes from '../../components/SignatureDishes';
 import { useTranslations, LOCALES, type Lang } from '../../i18n/index';
@@ -43,19 +44,37 @@ const recentPosts = [
       class="relative h-svh min-h-screen flex items-center justify-center overflow-hidden bg-sumi"
       aria-label="Hero"
     >
-      <!-- Video background -->
-      <video
-        class="absolute inset-0 w-full h-full object-cover opacity-50"
-        muted
-        playsinline
-        preload="metadata"
-        autoplay
-        loop
-        aria-hidden="true"
-        poster="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&q=90&w=1920&h=1080"
-      >
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
+      <!-- Accessible H1 — visually hidden, read by screen readers -->
+      <h1 class="sr-only">{t('hero.h1')}</h1>
+
+      <!-- Video background: injected by JS only when motion is allowed -->
+      <div id="hero-video-slot" class="absolute inset-0 w-full h-full" aria-hidden="true"></div>
+      <script is:inline>
+        (function () {
+          var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+          if (!mq.matches) {
+            var v = document.createElement('video');
+            v.className = 'absolute inset-0 w-full h-full object-cover opacity-50';
+            v.muted = true;
+            v.playsInline = true;
+            v.autoplay = true;
+            v.loop = true;
+            v.setAttribute('aria-hidden', 'true');
+            v.setAttribute('preload', 'metadata');
+            v.poster = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&q=80&w=1920&h=1080';
+            var mp4 = document.createElement('source');
+            mp4.src = '/videos/hero.mp4';
+            mp4.type = 'video/mp4';
+            var webm = document.createElement('source');
+            webm.src = '/videos/hero.webm';
+            webm.type = 'video/webm';
+            v.appendChild(webm);
+            v.appendChild(mp4);
+            var slot = document.getElementById('hero-video-slot');
+            if (slot) slot.appendChild(v);
+          }
+        })();
+      </script>
 
       <!-- Sakura petals canvas (motion-safe only) -->
       <div class="motion-safe:block hidden absolute inset-0 z-10">
@@ -67,36 +86,17 @@ const recentPosts = [
 
       <!-- Content -->
       <div class="relative z-20 text-center text-washi px-6">
-        <!-- Animated kanji SVG stroke-draw -->
-        <div class="mb-6" aria-hidden="true">
-          <svg
-            class="hero-kanji mx-auto"
-            width="120"
-            height="120"
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-          >
-            <!-- Simplified 花 character path (decorative) -->
-            <text
-              x="50%"
-              y="50%"
-              dominant-baseline="middle"
-              text-anchor="middle"
-              font-family="'Shippori Mincho', serif"
-              font-size="96"
-              fill="#FFF6EB"
-              opacity="0.9"
-            >花</text>
-          </svg>
+        <!-- Animated kanji 花見 (decorative, aria-hidden) -->
+        <div class="mb-6">
+          <HanamiKanji />
         </div>
 
         <p class="font-display-la text-gold text-sm uppercase tracking-[0.3em] mb-4">
           Pamplona
         </p>
-        <h1 class="font-display-ja text-6xl md:text-8xl lg:text-9xl mb-6 leading-none">
+        <p class="font-display-ja text-6xl md:text-8xl lg:text-9xl mb-6 leading-none" aria-hidden="true">
           {t('hero.title')}
-        </h1>
+        </p>
         <p class="font-display-la text-washi/80 text-lg md:text-2xl italic font-light mb-10 max-w-xl mx-auto">
           {t('hero.subtitle')}
         </p>
@@ -180,8 +180,3 @@ const recentPosts = [
   <Footer lang={lang} />
 </Base>
 
-<style>
-  .hero-kanji {
-    filter: drop-shadow(0 0 40px rgba(184, 137, 74, 0.4));
-  }
-</style>
