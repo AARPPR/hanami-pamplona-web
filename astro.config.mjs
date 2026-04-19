@@ -6,7 +6,7 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://hanamirestaurante.com',
+  site: 'https://hanami-pamplona-web.vercel.app',
   output: 'static',
   adapter: vercel({ webAnalytics: { enabled: true } }),
   integrations: [
