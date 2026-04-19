@@ -21,8 +21,8 @@ interface Props {
   };
 }
 
-const LUNCH_SLOTS = ['13:30', '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:15'];
-const DINNER_SLOTS = ['20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30'];
+const LUNCH_SLOTS = ['13:00', '13:15', '13:30', '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:30', '16:00'];
+const DINNER_SLOTS = ['20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '22:00', '22:30', '23:00'];
 
 export default function ReservaForm({ lang, i18n }: Props) {
   const [step, setStep] = useState<'form' | 'success' | 'error'>('form');
